@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЮВЕНАЛ — Практикум и Медиа</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#070B14;color:#F8FAFC;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button,input,select{font-family:inherit;cursor:pointer}
+    .hidden{display:none!important}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+    .glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(650px circle at var(--x,50%) var(--y,20%),rgba(37,99,235,0.22),transparent 70%)}
+    header{position:sticky;top:0;z-index:40;background:rgba(7,11,20,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(56,189,248,0.18)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+    .brand-txt{font-weight:900;font-size:11px;letter-spacing:.26em;color:#F8FAFC}
+    .menu{display:flex;gap:22px;font-size:14px;font-weight:600;color:#94A3B8}
+    .menu a{transition:.25s;position:relative;padding:6px 0}
+    .menu a:hover,.menu a.active{color:#fff}
+    .menu a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#38BDF8;border-radius:2px}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .sos-btn{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.5);color:#FCA5A5;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:.08em;transition:.25s}
+    .sos-btn:hover{background:#EF4444;color:#fff;box-shadow:0 0 20px rgba(239,68,68,0.5)}
+    .burger-btn{display:none;background:rgba(37,99,235,0.2);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;padding:7px 12px;border-radius:10px;font-size:18px;font-weight:800;line-height:1}
+    .mob-menu{display:none;flex-direction:column;gap:12px;padding:16px 24px 20px;background:rgba(7,11,20,0.98);border-bottom:1px solid rgba(56,189,248,0.25)}
+    .mob-menu.open{display:flex}
+    .mob-menu a{font-size:15px;font-weight:700;color:#CBD5E1;padding:6px 0}
+    .mob-menu a.active{color:#38BDF8}
+    .page-head{position:relative;z-index:1;padding:38px 0 24px}
+    .kicker{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(37,99,235,0.25);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+    .page-title{font-size:38px;font-weight:900}
+    .grad{background:linear-gradient(90deg,#38BDF8,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .game-tabs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+    .g-tab{background:rgba(15,23,42,0.82);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:20px;text-align:left;color:#fff;transition:.3s}
+    .g-tab:hover,.g-tab.active{background:linear-gradient(135deg,#1E3A8A,#2563EB);border-color:#38BDF8;transform:translateY(-3px);box-shadow:0 14px 32px rgba(37,99,235,0.35)}
+    .arena{position:relative;z-index:1;border-radius:28px;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(23,37,84,0.9));border:1px solid rgba(56,189,248,0.35);padding:32px;margin-bottom:48px;box-shadow:0 24px 60px rgba(0,0,0,0.55)}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#2563EB,#0284C7);color:#fff;font-weight:700;font-size:14px;padding:13px 24px;border-radius:12px;border:none;transition:.25s}
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(56,189,248,0.4)}
+    .chat-shell{max-width:640px;margin:0 auto;background:#070B14;border:1px solid rgba(56,189,248,0.3);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+    .chat-bar{background:#0F172A;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center}
+    .chat-feed{padding:20px;min-height:220px;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+    .msg{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5}
+    .msg.bot{background:#1E293B;color:#F8FAFC;align-self:flex-start;border:1px solid rgba(255,255,255,0.1)}
+    .msg.me{background:#2563EB;color:#fff;align-self:flex-end}
+    .chat-actions{padding:16px;background:#0F172A;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:8px}
+    .reply-btn{text-align:left;background:#1E293B;border:1px solid #334155;color:#E2E8F0;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;transition:.2s}
+    .reply-btn:hover{border-color:#38BDF8;background:#172554}
+    canvas{background:#050811;border:2px solid #38BDF8;border-radius:18px;display:block;margin:14px auto;max-width:100%;box-shadow:0 0 30px rgba(56,189,248,0.2)}
+    .ctrl-pad{display:flex;justify-content:center;gap:16px;margin-top:12px}
+    .pad-btn{width:68px;height:48px;border-radius:12px;background:#1E293B;border:1px solid #38BDF8;color:#fff;font-size:20px;font-weight:900;transition:.2s}
+    .pad-btn:hover{background:#2563EB}
+    .case-box{background:#070B14;border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:20px;font-size:15px;margin:14px 0 20px;line-height:1.55}
+    .opt-btn{display:block;width:100%;text-align:left;background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:14px 16px;border-radius:14px;margin-bottom:10px;font-size:14px;font-weight:600;transition:.2s}
+    .opt-btn:hover{border-color:#38BDF8;background:#172554}
+    .opt-ok{border-color:#10B981!important;background:#064E3B!important}
+    .opt-no{border-color:#EF4444!important;background:#7F1D1D!important}
+    .fb-panel{margin-top:16px;border-radius:16px;padding:18px;background:rgba(30,58,138,0.45);border:1px solid #38BDF8;font-size:14px;line-height:1.55}
+    .reels-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:56px}
+    .reel-card{position:relative;aspect-ratio:9/15;border-radius:22px;padding:20px;background:linear-gradient(180deg,#1E3A8A,#070B14);border:1px solid rgba(56,189,248,0.3);display:flex;flex-direction:column;justify-content:space-between;transition:.3s;cursor:pointer}
+    .reel-card:hover{transform:translateY(-6px);border-color:#38BDF8;box-shadow:0 20px 40px rgba(37,99,235,0.3)}
+    .r-tag{display:inline-block;padding:4px 10px;border-radius:8px;font-size:10px;font-weight:800;text-transform:uppercase;background:rgba(37,99,235,0.5);border:1px solid #38BDF8;width:fit-content}
+    .play-ring{width:54px;height:54px;border-radius:50%;background:#2563EB;border:2px solid #38BDF8;display:flex;align-items:center;justify-content:center;margin:auto;box-shadow:0 0 24px rgba(56,189,248,0.5)}
+    .del-v{position:absolute;top:12px;right:12px;background:#EF4444;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700}
+    .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+    .modal-box{width:100%;max-width:460px;background:#0F172A;border:1px solid #38BDF8;border-radius:24px;padding:28px}
+    .field{width:100%;background:#1E293B;border:1px solid #334155;border-radius:12px;padding:12px 14px;color:#fff;margin-bottom:12px;font-size:14px}
+    footer{border-top:1px solid rgba(255,255,255,0.08);padding:26px 0;color:#64748B;font-size:13px;position:relative;z-index:1}
+    .admin-trigger{background:none;border:1px solid rgba(255,255,255,0.12);color:#94A3B8;padding:6px 12px;border-radius:8px;font-size:12px}
+    .admin-trigger:hover{border-color:#38BDF8;color:#fff}
+    @media(max-width:960px){.game-tabs,.reels-grid{grid-template-columns:1fr}.menu{display:none!important}.burger-btn{display:inline-flex;align-items:center;justify-content:center}.page-title{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="glow-bg" id="glow"></div>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+          <polygon points="18,16 36,8 36,76 18,86" fill="#2563EB"/>
+          <polygon points="36,38 84,12 84,30 36,56" fill="#38BDF8"/>
+          <polygon points="44,60 84,38 84,56 44,78" fill="#1D4ED8"/>
+        </svg>
+        <span class="brand-txt">ЮВЕНАЛ</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Главная</a>
+        <a href="navigator.html">Правовой навигатор</a>
+        <a href="practice.html" class="active">Практикум и Медиа</a>
+        <a href="exams.html">Экзамены</a>
+        <a href="career.html">Карьера</a>
+        <a href="school.html">Школьный актив</a>
+      </nav>
+      <div class="nav-right">
+        <button class="sos-btn" onclick="document.getElementById('sosModal').classList.remove('hidden')">SOS</button>
+        <button class="burger-btn" aria-label="Меню" onclick="document.getElementById('mobMenu').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+    <nav class="mob-menu" id="mobMenu">
+      <a href="index.html">Главная</a>
+      <a href="navigator.html">Правовой навигатор</a>
+      <a href="practice.html" class="active">Практикум и Медиа</a>
+      <a href="exams.html">Экзамены</a>
+      <a href="career.html">Карьера</a>
+      <a href="school.html">Школьный актив</a>
+    </nav>
+  </header>
+  <section class="wrap page-head">
+    <div class="kicker">Интерактивный полигон</div>
+    <h1 class="page-title">Практикум <span class="grad">и Медиа</span></h1>
+  </section>
+  <section class="wrap">
+    <div class="game-tabs">
+      <button class="g-tab active" id="tab0" onclick="switchGame(0)"><div style="font-size:11px;color:#7DD3FC;font-weight:800">СИМУЛЯТОР ЧАТА</div><div style="font-size:17px;font-weight:800;margin-top:4px">Кибер-разведка: Чат</div></button>
+      <button class="g-tab" id="tab1" onclick="switchGame(1)"><div style="font-size:11px;color:#7DD3FC;font-weight:800">НЕОНОВЫЙ РАННЕР</div><div style="font-size:17px;font-weight:800;margin-top:4px">Ночной патруль</div></button>
+      <button class="g-tab" id="tab2" onclick="switchGame(2)"><div style="font-size:11px;color:#7DD3FC;font-weight:800">СУДЕБНЫЙ ПРАКТИКУМ</div><div style="font-size:17px;font-weight:800;margin-top:4px">Dura lex, sed lex</div></button>
+    </div>
+    <div class="arena">
+      <div id="game0">
+        <div class="chat-shell">
+          <div class="chat-bar">
+            <div><div style="font-weight:800">Неизвестный контакт</div><div id="chatStatus" style="font-size:12px;color:#38BDF8">в сети</div></div>
+            <button class="admin-trigger" onclick="startChat()">Сбросить чат</button>
+          </div>
+          <div class="chat-feed" id="chatFeed"></div>
+          <div class="chat-actions" id="chatOpts"></div>
+        </div>
+      </div>
+      <div id="game1" class="hidden" style="text-align:center">
+        <div style="display:flex;justify-content:center;gap:24px;font-weight:800"><div>Очки: <span id="arcScore" style="color:#38BDF8">0</span></div><div>Рекорд: <span id="arcBest" style="color:#60A5FA">0</span></div></div>
+        <canvas id="arcCanvas" width="420" height="440"></canvas>
+        <div class="ctrl-pad">
+          <button class="pad-btn" onclick="movePlayer(-1)">←</button>
+          <button class="cta-btn" id="startArcBtn" onclick="startArcade()">Старт игры</button>
+          <button class="pad-btn" onclick="movePlayer(1)">→</button>
+        </div>
+      </div>
+      <div id="game2" class="hidden">
+        <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+          <div id="cNum" style="font-size:12px;font-weight:800;color:#7DD3FC">Дело №1 из 4</div>
+          <div style="font-weight:800;color:#38BDF8">Счёт: <span id="score">0</span> / 4</div>
+        </div>
+        <div id="gameBody">
+          <h3 id="cTitle" style="font-size:20px;font-weight:800"></h3>
+          <div id="cText" class="case-box"></div>
+          <div id="cOpts"></div>
+          <div id="cFb" class="fb-panel hidden"><div id="fbTitle" style="font-weight:800;margin-bottom:6px"></div><p id="fbText"></p><button onclick="nextCase()" class="cta-btn" style="margin-top:12px">Следующее дело →</button></div>
+        </div>
+        <div id="gameResult" class="hidden" style="text-align:center;padding:20px 0">
+          <h3 id="resRank" style="font-size:26px;font-weight:900;margin-bottom:10px"></h3>
+          <button onclick="restartGame()" class="cta-btn">Пройти заново</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+      <div><div class="kicker" style="margin-bottom:4px">Вертикальный формат 9:16</div><h2 style="font-size:26px;font-weight:900">Право в кадре</h2></div>
+      <button id="addVidBtn" class="cta-btn hidden" onclick="document.getElementById('vidModal').classList.remove('hidden')">+ Добавить видеоролик</button>
+    </div>
+    <div class="reels-grid" id="reelsGrid"></div>
+  </section>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><strong>ЮВЕНАЛ</strong> <span style="color:#7DD3FC">(лат. juvenalis — юношеский)</span> • Практикум и Медиа</div>
+      <div style="display:flex;gap:16px;align-items:center">
+        <button class="admin-trigger" id="adminBtn" onclick="toggleAdmin()">Режим автора</button>
+        <a href="exams.html" style="color:#38BDF8;font-weight:700">К экзаменам →</a>
+      </div>
+    </div>
+  </footer>
+  <div id="sosModal" class="modal-bg hidden">
+    <div class="modal-box" style="border-color:#EF4444">
+      <h3 style="color:#F87171;font-size:20px;margin-bottom:12px">Экстренная помощь</h3>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:14px">Единый детский телефон доверия (круглосуточно, бесплатно и анонимно):</p>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:22px;font-weight:900;color:#38BDF8;margin-bottom:10px">8-800-2000-122</div>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:16px;font-weight:800;color:#FCA5A5;margin-bottom:16px">Полиция / Экстренные службы: 102 / 112</div>
+      <button class="cta-btn" style="width:100%" onclick="document.getElementById('sosModal').classList.add('hidden')">Закрыть</button>
+    </div>
+  </div>
+  <div id="vidModal" class="modal-bg hidden"><div class="modal-box"><h3 style="margin-bottom:14px">Добавить видеоролик</h3><select id="vType" class="field"><option value="Соцролик">Соцролик (снято командой)</option><option value="Экспресс-разбор">Экспресс-разбор (ИИ-видео 9:16)</option></select><input id="vTitle" class="field" placeholder="Название ролика" /><input id="vUrl" class="field" placeholder="Ссылка на видео" /><div style="display:flex;gap:10px"><button class="cta-btn" style="flex:1" onclick="saveVideo()">Сохранить</button><button class="admin-trigger" onclick="document.getElementById('vidModal').classList.add('hidden')">Отмена</button></div></div></div>
+  <script>
+    document.addEventListener('mousemove', e => {
+      document.getElementById('glow').style.setProperty('--x', e.clientX + 'px');
+      document.getElementById('glow').style.setProperty('--y', e.clientY + 'px');
+    });
+    function switchGame(n) {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('game' + i).classList.toggle('hidden', i !== n);
+        document.getElementById('tab' + i).classList.toggle('active', i === n);
+      }
+    }
+    const scenarios = [
+      { name: "Сюжет 1: Вербовка дроппера", steps: [
+        { bot: "Привет! Есть подработка на 7 000 ₽ за 20 минут. Примешь перевод на свою карту и перекинешь по номеру. В деле?", opts: [
+          { t: "А откуда деньги? Это законно?", next: 1 },
+          { t: "Это транзитный обнал (ст. 187 / 159 УК РФ). Блокирую.", next: 3 }
+        ]},
+        { bot: "Выплаты с биржи, просто наши карты в лимите. Скинь фото карты с двух сторон и код из СМС!", opts: [
+          { t: "Отправить данные и код из СМС", next: 2 },
+          { t: "Код из СМС никому нельзя передавать. Отмена!", next: 3 }
+        ]},
+        { bot: "ПРОВАЛ: Через твою карту вывели краденые деньги. Счета заблокированы по 115-ФЗ, вызов в ПДН и суд.", end: true, win: false },
+        { bot: "ПОБЕДА! Ты распознал вербовку дропперов и защитил себя от уголовного дела!", end: true, win: true }
+      ]},
+      { name: "Сюжет 2: Травля в закрытом канале", steps: [
+        { bot: "Скинь фото одноклассника из раздевалки в наш закрытый канал, сделаем мем на всю школу!", opts: [
+          { t: "Отправить фото в канал", next: 1 },
+          { t: "Это нарушение частной жизни (ст. 137 УК РФ) и буллинг. Удаляйте канал.", next: 2 }
+        ]},
+        { bot: "ПРОВАЛ: Скриншоты переданы в ПДН. Установлен отправитель фото, постановка на учёт.", end: true, win: false },
+        { bot: "ПОБЕДА! Ты остановил травлю и не нарушил закон!", end: true, win: true }
+      ]}
+    ];
+    let scenIdx = 0;
+    function startChat() {
+      document.getElementById('chatFeed').innerHTML = '';
+      const info = document.createElement('div');
+      info.style.cssText = 'text-align:center;font-size:11px;color:#38BDF8;font-weight:800;margin-bottom:6px';
+      info.innerText = scenarios[scenIdx].name;
+      document.getElementById('chatFeed').appendChild(info);
+      runChat(0);
+    }
+    function runChat(idx) {
+      const s = scenarios[scenIdx].steps[idx], feed = document.getElementById('chatFeed'), opts = document.getElementById('chatOpts');
+      opts.innerHTML = '';
+      const m = document.createElement('div'); m.className = 'msg bot';
+      if (s.end) m.style.borderColor = s.win ? '#10B981' : '#EF4444';
+      m.innerText = s.bot; feed.appendChild(m);
+      if (s.end) {
+        const b = document.createElement('button'); b.className = 'reply-btn'; b.style.textAlign = 'center';
+        b.innerText = s.win ? 'Следующий сюжет →' : 'Переиграть ↻';
+        b.onclick = () => { if (s.win) scenIdx = (scenIdx + 1) % scenarios.length; startChat(); };
+        opts.appendChild(b);
+      } else {
+        s.opts.forEach(o => {
+          const b = document.createElement('button'); b.className = 'reply-btn'; b.innerText = o.t;
+          b.onclick = () => { const my = document.createElement('div'); my.className = 'msg me'; my.innerText = o.t; feed.appendChild(my); runChat(o.next); };
+          opts.appendChild(b);
+        });
+      }
+    }
+    startChat();
+    const canvas = document.getElementById('arcCanvas'), c2d = canvas.getContext('2d');
+    const lanesX = new Array(115, 210, 305);
+    let lane = 1, items = [], arcScore = 0, lives = 3, combo = 1, shieldTime = 0, arcRun = false, arcTimer = null, roadOffset = 0, flashTick = 0;
+    document.getElementById('arcBest').innerText = localStorage.getItem('yuvenal_arc_best') || 0;
+    function movePlayer(dir) { lane = Math.max(0, Math.min(2, lane + dir)); if (!arcRun) drawArcade(); }
+    document.addEventListener('keydown', e => {
+      if (!arcRun) return;
+      if (e.key === 'ArrowLeft') movePlayer(-1);
+      if (e.key === 'ArrowRight') movePlayer(1);
+    });
+    function startArcade() {
+      arcScore = 0; lives = 3; combo = 1; shieldTime = 0; items = []; lane = 1; arcRun = true;
+      document.getElementById('arcScore').innerText = 0;
+      document.getElementById('startArcBtn').innerText = 'В патруле...';
+      clearInterval(arcTimer); arcTimer = setInterval(tickArcade, 28);
+    }
+    function tickArcade() {
+      const speed = 5 + Math.min(6, arcScore * 0.12);
+      roadOffset = (roadOffset + speed) % 44;
+      flashTick++;
+      if (shieldTime > 0) shieldTime--;
+      if (Math.random() < 0.048) {
+        const r = Math.random();
+        let type = 'civil', color = '#94A3B8', lbl = '';
+        if (r > 0.90) { type = 'support'; lbl = 'ЭКИПАЖ МВД'; }
+        else if (r > 0.62) { type = 'token'; lbl = '+' + combo; }
+        else if (r > 0.44) { type = 'bandit'; lbl = 'ЛИХАЧ'; }
+        else if (r > 0.32) { type = 'moto'; lbl = 'ПИТБАЙК'; }
+        else {
+          const cols = ['#64748B', '#3B82F6', '#EAB308', '#A855F7', '#E2E8F0'];
+          color = cols[Math.floor(Math.random() * cols.length)];
+        }
+        const ln = Math.floor(Math.random() * 3);
+        if (!items.some(it => it.lane === ln && it.y < 105)) {
+          items.push({ lane: ln, y: -70, type: type, color: color, lbl: lbl });
+        }
+      }
+      for (let i = items.length - 1; i >= 0; i--) {
+        const spdMult = (items[i].type === 'bandit' || items[i].type === 'moto') ? 1.22 : 0.88;
+        items[i].y += speed * spdMult;
+        if (items[i].y > 325 && items[i].y < 405 && items[i].lane === lane) {
+          const it = items[i]; items.splice(i, 1);
+          if (it.type === 'token') { arcScore += combo; combo = Math.min(5, combo + 1); document.getElementById('arcScore').innerText = arcScore; }
+          else if (it.type === 'support') { shieldTime = 180; arcScore += 2; document.getElementById('arcScore').innerText = arcScore; }
+          else if (shieldTime > 0 && (it.type === 'bandit' || it.type === 'moto')) { arcScore += 3; document.getElementById('arcScore').innerText = arcScore; }
+          else {
+            lives--; combo = 1;
+            if (lives <= 0) {
+              arcRun = false; clearInterval(arcTimer);
+              const best = Math.max(arcScore, Number(localStorage.getItem('yuvenal_arc_best') || 0));
+              localStorage.setItem('yuvenal_arc_best', best); document.getElementById('arcBest').innerText = best;
+              document.getElementById('startArcBtn').innerText = 'Сыграть снова'; drawArcade();
+              alert('Патруль окончен! Набрано очков: ' + arcScore); return;
+            }
+          }
+        } else if (items[i] && items[i].y > 470) items.splice(i, 1);
+      }
+      drawArcade();
+    }
+    function drawBuildings() {
+      c2d.fillStyle = '#070B14';
+      c2d.fillRect(0, 0, 66, 440);
+      c2d.fillRect(354, 0, 66, 440);
+      for (let y = -44; y < 484; y += 88) {
+        const by = y + roadOffset * 2;
+        c2d.fillStyle = '#0F172A';
+        c2d.strokeStyle = 'rgba(56,189,248,0.28)';
+        c2d.lineWidth = 1.5;
+        c2d.fillRect(6, by, 52, 74); c2d.strokeRect(6, by, 52, 74);
+        c2d.fillRect(362, by + 20, 52, 74); c2d.strokeRect(362, by + 20, 52, 74);
+        c2d.fillStyle = '#38BDF8';
+        c2d.fillRect(14, by + 12, 10, 12); c2d.fillRect(36, by + 12, 10, 12);
+        c2d.fillRect(14, by + 40, 10, 12); c2d.fillStyle = '#1E3A8A'; c2d.fillRect(36, by + 40, 10, 12);
+        c2d.fillStyle = '#60A5FA';
+        c2d.fillRect(370, by + 32, 10, 12); c2d.fillRect(392, by + 32, 10, 12);
+        c2d.fillRect(392, by + 60, 10, 12);
+      }
+      c2d.fillStyle = '#1E293B';
+      c2d.fillRect(66, 0, 4, 440); c2d.fillRect(350, 0, 4, 440);
+    }
+    function drawPoliceCar(x, y, isSupport) {
+      if (!isSupport && shieldTime > 0) {
+        c2d.strokeStyle = '#38BDF8'; c2d.lineWidth = 3;
+        c2d.beginPath(); c2d.arc(x, y + 33, 42, 0, Math.PI * 2); c2d.stroke();
+      }
+      if (!isSupport) {
+        c2d.fillStyle = 'rgba(254,240,138,0.18)';
+        c2d.beginPath(); c2d.moveTo(x - 14, y + 4); c2d.lineTo(x - 28, y - 42); c2d.lineTo(x - 2, y - 42); c2d.fill();
+        c2d.beginPath(); c2d.moveTo(x + 14, y + 4); c2d.lineTo(x + 2, y - 42); c2d.lineTo(x + 28, y - 42); c2d.fill();
+      }
+      c2d.fillStyle = '#0F172A';
+      c2d.fillRect(x - 21, y + 10, 4, 14); c2d.fillRect(x + 17, y + 10, 4, 14);
+      c2d.fillRect(x - 21, y + 44, 4, 14); c2d.fillRect(x + 17, y + 44, 4, 14);
+      c2d.fillStyle = isSupport ? '#1E3A8A' : '#F8FAFC';
+      c2d.beginPath(); c2d.roundRect(x - 18, y, 36, 66, 9); c2d.fill();
+      c2d.fillStyle = isSupport ? '#38BDF8' : '#2563EB';
+      c2d.fillRect(x - 17, y + 5, 4, 56);
+      c2d.fillRect(x + 13, y + 5, 4, 56);
+      c2d.fillStyle = '#0F172A';
+      c2d.fillRect(x - 12, y + 23, 24, 9);
+      c2d.fillRect(x - 11, y + 45, 22, 6);
+      c2d.fillStyle = isSupport ? '#F8FAFC' : '#1E3A8A';
+      c2d.font = 'bold 8px sans-serif'; c2d.textAlign = 'center';
+      c2d.fillText(isSupport ? 'МВД' : 'ДПС', x, y + 17);
+      const redOn = Math.floor(flashTick / 5) % 2 === 0;
+      if (isSupport) {
+        c2d.fillStyle = redOn ? '#38BDF8' : '#0284C7';
+        c2d.fillRect(x - 10, y + 35, 20, 5);
+        c2d.fillStyle = '#7DD3FC'; c2d.font = 'bold 9px sans-serif';
+        c2d.fillText('ПОДКРЕПЛЕНИЕ', x, y - 4);
+      } else {
+        c2d.fillStyle = redOn ? '#EF4444' : '#7F1D1D';
+        c2d.fillRect(x - 11, y + 35, 10, 5);
+        c2d.fillStyle = !redOn ? '#38BDF8' : '#1E3A8A';
+        c2d.fillRect(x + 1, y + 35, 10, 5);
+        if (arcRun) {
+          c2d.fillStyle = redOn ? 'rgba(239,68,68,0.28)' : 'rgba(56,189,248,0.28)';
+          c2d.beginPath(); c2d.arc(redOn ? x - 7 : x + 7, y + 37, 22, 0, Math.PI * 2); c2d.fill();
+        }
+      }
+    }
+    function drawEnemyOrItem(it) {
+      const x = lanesX[it.lane], y = it.y;
+      if (it.type === 'civil') {
+        c2d.fillStyle = '#0F172A';
+        c2d.fillRect(x - 20, y + 10, 4, 13); c2d.fillRect(x + 16, y + 10, 4, 13);
+        c2d.fillRect(x - 20, y + 42, 4, 13); c2d.fillRect(x + 16, y + 42, 4, 13);
+        c2d.fillStyle = it.color;
+        c2d.beginPath(); c2d.roundRect(x - 17, y, 34, 62, 8); c2d.fill();
+        c2d.fillStyle = '#0F172A'; c2d.fillRect(x - 13, y + 15, 26, 10); c2d.fillRect(x - 13, y + 40, 26, 9);
+      } else if (it.type === 'bandit') {
+        c2d.fillStyle = '#DC2626';
+        c2d.beginPath(); c2d.roundRect(x - 18, y, 36, 64, 8); c2d.fill();
+        c2d.fillStyle = '#450A0A'; c2d.fillRect(x - 14, y + 14, 28, 12); c2d.fillRect(x - 14, y + 42, 28, 10);
+        c2d.fillStyle = '#111827'; c2d.fillRect(x - 19, y + 2, 38, 5);
+        c2d.fillStyle = '#FCA5A5'; c2d.font = 'bold 9px sans-serif'; c2d.textAlign = 'center';
+        c2d.fillText(it.lbl, x, y - 4);
+      } else if (it.type === 'moto') {
+        c2d.fillStyle = '#F97316';
+        c2d.beginPath(); c2d.roundRect(x - 8, y + 8, 16, 46, 7); c2d.fill();
+        c2d.fillStyle = '#FDE047'; c2d.beginPath(); c2d.arc(x, y + 54, 4, 0, Math.PI * 2); c2d.fill();
+        c2d.fillStyle = '#FDBA74'; c2d.font = 'bold 9px sans-serif'; c2d.textAlign = 'center';
+        c2d.fillText(it.lbl, x, y + 2);
+      } else if (it.type === 'support') {
+        drawPoliceCar(x, y, true);
+      } else {
+        c2d.fillStyle = '#1E3A8A'; c2d.strokeStyle = '#38BDF8'; c2d.lineWidth = 2;
+        c2d.beginPath(); c2d.arc(x, y + 26, 18, 0, Math.PI * 2); c2d.fill(); c2d.stroke();
+        c2d.fillStyle = '#fff'; c2d.font = 'bold 11px sans-serif'; c2d.textAlign = 'center';
+        c2d.fillText(it.lbl, x, y + 30);
+      }
+    }
+    function drawArcade() {
+      c2d.clearRect(0, 0, 420, 440);
+      c2d.fillStyle = '#0B1120'; c2d.fillRect(70, 0, 280, 440);
+      drawBuildings();
+      c2d.strokeStyle = 'rgba(148,163,184,0.35)'; c2d.lineWidth = 2;
+      c2d.setLineDash([22, 22]); c2d.lineDashOffset = -roadOffset;
+      [162, 258].forEach(x => { c2d.beginPath(); c2d.moveTo(x, 0); c2d.lineTo(x, 440); c2d.stroke(); });
+      c2d.setLineDash([]);
+      items.forEach(drawEnemyOrItem);
+      drawPoliceCar(lanesX[lane], 345, false);
+      c2d.fillStyle = 'rgba(7,11,20,0.85)'; c2d.fillRect(74, 8, 272, 26);
+      c2d.fillStyle = '#38BDF8'; c2d.font = 'bold 12px sans-serif'; c2d.textAlign = 'left';
+      c2d.fillText('БРОНЯ: ' + lives + '  |  КОМБО x' + combo + (shieldTime > 0 ? '  |  СПЕЦСИГНАЛ!' : ''), 84, 25);
+    }
+    drawArcade();
+    const cases = [
+      { title: "Мотоцикл без прав в селе", text: "16-летний подросток выехал на мотоцикле без водительского удостоверения. Какая статья?", opts: [{ t: "Ч. 1 ст. 12.7 КоАП РФ — штраф 5 000–15 000 ₽ и учёт в ПДН", ok: true }, { t: "В селе права не нужны", ok: false }], exp: "Верно! По данным ПДН Усть-Алданского улуса, ст. 12.7 КоАП РФ — одно из главных нарушений среди подростков." },
+      { title: "Передача карты за вознаграждение", text: "Школьник отдал карту знакомому из сети для переводов. Последствия?", opts: [{ t: "Владелец карты (дроппер) несёт ответственность и возмещает ущерб", ok: true }, { t: "Ответит только организатор", ok: false }], exp: "Точно! Дропперство влечёт блокировку счетов и взыскание ущерба через суд." },
+      { title: "Буллинг и драка", text: "Группа подростков унижала и избила сверстника. Итог?", opts: [{ t: "Уголовная ответственность (с 14–16 лет) и мера пресечения", ok: true }, { t: "Только беседа", ok: false }], exp: "Правильно! По данным ПДН, буллинг и драки — главная причина уголовных дел среди подростков." },
+      { title: "Найденный в раздевалке телефон", text: "14-летний ученик оставил себе найденный в школе смартфон.", opts: [{ t: "Кража (ст. 158 УК РФ) с 14 лет", ok: true }, { t: "Это простая находка", ok: false }], exp: "Верно! Присвоение чужой вещи в людном месте считается кражей с 14 лет." }
+    ];
+    let cur = 0, score = 0, answered = false;
+    function renderCase() {
+      answered = false; const c = cases[cur];
+      document.getElementById('cNum').innerText = `Дело №${cur + 1} из 4`;
+      document.getElementById('cTitle').innerText = c.title; document.getElementById('cText').innerText = c.text;
+      document.getElementById('cFb').classList.add('hidden');
+      const box = document.getElementById('cOpts'); box.innerHTML = '';
+      c.opts.forEach(o => {
+        const b = document.createElement('button'); b.className = 'opt-btn'; b.innerText = o.t;
+        b.onclick = () => {
+          if (answered) return; answered = true;
+          const fb = document.getElementById('cFb'); fb.classList.remove('hidden');
+          if (o.ok) { score++; document.getElementById('score').innerText = score; b.classList.add('opt-ok'); document.getElementById('fbTitle').innerText = 'Верно'; }
+          else { b.classList.add('opt-no'); document.getElementById('fbTitle').innerText = 'Ошибка'; }
+          document.getElementById('fbText').innerText = c.exp;
+        }; box.appendChild(b);
+      });
+    }
+    function nextCase() {
+      cur++;
+      if (cur >= cases.length) {
+        document.getElementById('gameBody').classList.add('hidden');
+        document.getElementById('gameResult').classList.remove('hidden');
+        document.getElementById('resRank').innerText = 'Результат: ' + score + ' из 4';
+      } else renderCase();
+    }
+    function restartGame() { cur = 0; score = 0; document.getElementById('score').innerText = 0; document.getElementById('gameResult').classList.add('hidden'); document.getElementById('gameBody').classList.remove('hidden'); renderCase(); }
+    renderCase();
+    let isAdmin = false;
+    const defaultVideos = [
+      { type: "Экспресс-разбор", title: "Дроппер: как мошенники покупают твою карту", url: "" },
+      { type: "Соцролик", title: "Мотоцикл без прав: цена одной поездки", url: "" },
+      { type: "Экспресс-разбор", title: "Буллинг в школе: где проходит грань закона", url: "" },
+      { type: "Соцролик", title: "Твой выбор определяет будущее", url: "" }
+    ];
+    function getVideos() { return JSON.parse(localStorage.getItem('yuvenal_videos') || 'null') || defaultVideos; }
+    function renderVideos() {
+      const list = getVideos(), grid = document.getElementById('reelsGrid'); grid.innerHTML = '';
+      list.forEach((v, idx) => {
+        const card = document.createElement('div'); card.className = 'reel-card';
+        card.innerHTML = `${isAdmin ? `<button class="del-v" onclick="event.stopPropagation();delVideo(${idx})">Удалить</button>` : ''}<span class="r-tag">${v.type}</span><div class="play-ring"><svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg></div><div><div style="font-weight:800;font-size:15px">${v.title}</div><div style="font-size:12px;color:#7DD3FC;margin-top:6px">${v.url ? 'Смотреть →' : 'Скоро в эфире'}</div></div>`;
+        card.onclick = () => { if (v.url) window.open(v.url, '_blank'); else alert('Нажми «Режим автора» внизу (пароль 2026), чтобы добавить ссылку на видео!'); };
+        grid.appendChild(card);
+      });
+    }
+    function toggleAdmin() {
+      if (!isAdmin && prompt("Пароль автора (2026):") === "2026") { isAdmin = true; document.getElementById('addVidBtn').classList.remove('hidden'); document.getElementById('adminBtn').innerText = "Выйти"; renderVideos(); }
+      else { isAdmin = false; document.getElementById('addVidBtn').classList.add('hidden'); document.getElementById('adminBtn').innerText = "Режим автора"; renderVideos(); }
+    }
+    function saveVideo() {
+      const type = document.getElementById('vType').value, title = document.getElementById('vTitle').value.trim(), url = document.getElementById('vUrl').value.trim();
+      if (!title) return; const list = getVideos(); list.unshift({ type, title, url }); localStorage.setItem('yuvenal_videos', JSON.stringify(list));
+      document.getElementById('vidModal').classList.add('hidden'); renderVideos();
+    }
+    function delVideo(idx) { const list = getVideos(); list.splice(idx, 1); localStorage.setItem('yuvenal_videos', JSON.stringify(list)); renderVideos(); }
+    renderVideos();
+  </script>
+</body>
+</html>

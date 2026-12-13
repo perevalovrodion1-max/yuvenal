@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЮВЕНАЛ — Экзамены и Олимпиады</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#070B14;color:#F8FAFC;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font-family:inherit;cursor:pointer}
+    .hidden{display:none!important}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+    .glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(650px circle at var(--x,50%) var(--y,20%),rgba(37,99,235,0.22),transparent 70%)}
+    header{position:sticky;top:0;z-index:40;background:rgba(7,11,20,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(56,189,248,0.18)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+    .brand-txt{font-weight:900;font-size:11px;letter-spacing:.26em;color:#F8FAFC}
+    .menu{display:flex;gap:22px;font-size:14px;font-weight:600;color:#94A3B8}
+    .menu a{transition:.25s;position:relative;padding:6px 0}
+    .menu a:hover,.menu a.active{color:#fff}
+    .menu a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#38BDF8;border-radius:2px}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .sos-btn{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.5);color:#FCA5A5;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:.08em;transition:.25s}
+    .sos-btn:hover{background:#EF4444;color:#fff;box-shadow:0 0 20px rgba(239,68,68,0.5)}
+    .burger-btn{display:none;background:rgba(37,99,235,0.2);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;padding:7px 12px;border-radius:10px;font-size:18px;font-weight:800;line-height:1}
+    .mob-menu{display:none;flex-direction:column;gap:12px;padding:16px 24px 20px;background:rgba(7,11,20,0.98);border-bottom:1px solid rgba(56,189,248,0.25)}
+    .mob-menu.open{display:flex}
+    .mob-menu a{font-size:15px;font-weight:700;color:#CBD5E1;padding:6px 0}
+    .mob-menu a.active{color:#38BDF8}
+    .page-head{position:relative;z-index:1;padding:38px 0 26px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+    .kicker{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(37,99,235,0.25);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+    .page-title{font-size:38px;font-weight:900;line-height:1.15}
+    .grad{background:linear-gradient(90deg,#38BDF8,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .head-banner{width:340px;max-width:100%;height:185px;object-fit:cover;border-radius:20px;border:1px solid rgba(56,189,248,0.35);box-shadow:0 16px 36px rgba(0,0,0,0.5)}
+    .two-col{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;gap:24px;margin-bottom:48px}
+    .glass-box{border-radius:26px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);padding:28px}
+    .prog-wrap{background:#070B14;border-radius:99px;height:10px;overflow:hidden;margin:14px 0 20px;border:1px solid rgba(255,255,255,0.08)}
+    .prog-bar{height:100%;background:linear-gradient(90deg,#2563EB,#38BDF8);width:0%;transition:.3s}
+    .chk-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(30,41,59,0.5);border:1px solid rgba(255,255,255,0.06);margin-bottom:10px;font-size:14px;cursor:pointer;transition:.2s}
+    .chk-row:hover{border-color:#38BDF8;background:rgba(30,58,138,0.35)}
+    .chk-row input{width:18px;height:18px;accent-color:#38BDF8}
+    .q-box{background:#070B14;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:18px;font-size:15px;color:#E2E8F0;line-height:1.55;margin:14px 0 18px}
+    .ans-btn{display:block;width:100%;text-align:left;background:rgba(15,23,42,0.9);border:1px solid #334155;color:#F8FAFC;padding:13px 16px;border-radius:12px;margin-bottom:9px;font-size:14px;font-weight:600;transition:.2s}
+    .ans-btn:hover{border-color:#38BDF8;background:#172554}
+    .ans-ok{border-color:#10B981!important;background:rgba(6,78,59,0.65)!important;color:#6EE7B7!important}
+    .ans-no{border-color:#EF4444!important;background:rgba(127,29,29,0.65)!important;color:#FCA5A5!important}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#2563EB,#0284C7);color:#fff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:12px;border:none;transition:.25s}
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(56,189,248,0.4)}
+    .lib-sec{position:relative;z-index:1;margin-bottom:52px}
+    .subj-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+    .s-tab{background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.12);color:#CBD5E1;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;transition:.25s}
+    .s-tab:hover,.s-tab.active{background:#2563EB;border-color:#38BDF8;color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.35)}
+    .lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .lib-card{border-radius:20px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.22);padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:.3s}
+    .lib-card:hover{transform:translateY(-5px);border-color:#38BDF8;box-shadow:0 18px 36px rgba(37,99,235,0.25)}
+    .lib-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .b-subj{padding:4px 10px;border-radius:7px;font-size:10px;font-weight:800;text-transform:uppercase;background:rgba(37,99,235,0.25);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC}
+    .b-fmt{padding:4px 10px;border-radius:7px;font-size:10px;font-weight:800;text-transform:uppercase;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#6EE7B7}
+    .del-m{position:absolute;top:14px;right:14px;background:#EF4444;color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700}
+    .olymp-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
+    .olymp-card{text-align:left;border-radius:20px;background:rgba(15,23,42,0.82);border:1px solid rgba(56,189,248,0.22);padding:22px;color:#fff;transition:.3s;display:flex;flex-direction:column;justify-content:space-between}
+    .olymp-card:hover{transform:translateY(-5px);border-color:#38BDF8;background:linear-gradient(180deg,rgba(30,58,138,0.45),rgba(15,23,42,0.95));box-shadow:0 18px 36px rgba(37,99,235,0.25)}
+    .lvl-badge{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#38BDF8;font-size:11px;font-weight:800;margin-bottom:10px;width:fit-content}
+    .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,0.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+    .modal-box{width:100%;max-width:500px;background:#0F172A;border:1px solid #38BDF8;border-radius:24px;padding:28px;max-height:90vh;overflow-y:auto}
+    .field{width:100%;background:#1E293B;border:1px solid #334155;border-radius:12px;padding:11px 14px;color:#fff;margin-bottom:12px;font-size:14px}
+    .ol-logo-box{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#1E3A8A,#0F172A);border:1px solid #38BDF8;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 28px rgba(56,189,248,0.35)}
+    .ol-meta{background:#070B14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;margin:14px 0;font-size:13px;line-height:1.6;color:#CBD5E1}
+    footer{border-top:1px solid rgba(255,255,255,0.08);padding:26px 0;color:#64748B;font-size:13px;position:relative;z-index:1}
+    .admin-trigger{background:none;border:1px solid rgba(255,255,255,0.12);color:#94A3B8;padding:6px 12px;border-radius:8px;font-size:12px}
+    .admin-trigger:hover{border-color:#38BDF8;color:#fff}
+    @media(max-width:960px){.two-col,.lib-grid,.olymp-grid{grid-template-columns:1fr}.menu{display:none!important}.burger-btn{display:inline-flex;align-items:center;justify-content:center}.page-title{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="glow-bg" id="glow"></div>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+          <polygon points="18,16 36,8 36,76 18,86" fill="#2563EB"/>
+          <polygon points="36,38 84,12 84,30 36,56" fill="#38BDF8"/>
+          <polygon points="44,60 84,38 84,56 44,78" fill="#1D4ED8"/>
+        </svg>
+        <span class="brand-txt">ЮВЕНАЛ</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Главная</a>
+        <a href="navigator.html">Правовой навигатор</a>
+        <a href="practice.html">Практикум и Медиа</a>
+        <a href="exams.html" class="active">Экзамены</a>
+        <a href="career.html">Карьера</a>
+        <a href="school.html">Школьный актив</a>
+      </nav>
+      <div class="nav-right">
+        <button class="sos-btn" onclick="document.getElementById('sosModal').classList.remove('hidden')">SOS</button>
+        <button class="burger-btn" aria-label="Меню" onclick="document.getElementById('mobMenu').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+    <nav class="mob-menu" id="mobMenu">
+      <a href="index.html">Главная</a>
+      <a href="navigator.html">Правовой навигатор</a>
+      <a href="practice.html">Практикум и Медиа</a>
+      <a href="exams.html" class="active">Экзамены</a>
+      <a href="career.html">Карьера</a>
+      <a href="school.html">Школьный актив</a>
+    </nav>
+  </header>
+  <section class="wrap page-head">
+    <div>
+      <div class="kicker">ОГЭ • ЕГЭ • ВсОШ и РСОШ</div>
+      <h1 class="page-title">Экзамены <span class="grad">и Олимпиады</span></h1>
+      <p style="color:#94A3B8;font-size:15px;margin-top:8px;max-width:520px">Чек-лист тем, тренажёр ловушек ЕГЭ, авторские презентации по обществознанию и истории, а также гид по олимпиадам.</p>
+    </div>
+    <img class="head-banner" src="exams-banner.png" alt="Экзамены и Олимпиады ЮВЕНАЛ" />
+  </section>
+  <section class="wrap two-col">
+    <div class="glass-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="font-size:20px;font-weight:800">Чек-лист блока «Право»</h2>
+        <span id="progText" style="font-size:13px;font-weight:800;color:#38BDF8">0%</span>
+      </div>
+      <div class="prog-wrap"><div id="progBar" class="prog-bar"></div></div>
+      <div id="chkList"></div>
+    </div>
+    <div class="glass-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="kicker" style="margin:0">Тренажёр ловушек</span>
+        <span id="qCount" style="font-size:13px;color:#7DD3FC;font-weight:700">Вопрос 1 из 5</span>
+      </div>
+      <div id="qText" class="q-box"></div>
+      <div id="qOpts"></div>
+      <div id="qFb" class="hidden" style="margin-top:12px;font-size:14px;color:#7DD3FC;line-height:1.5"></div>
+      <button id="nextQBtn" class="cta-btn hidden" style="margin-top:14px" onclick="nextQ()">Следующий вопрос →</button>
+    </div>
+  </section>
+  <section class="wrap lib-sec">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <div class="kicker" style="margin-bottom:6px">Уроки • Презентации • Конспекты</div>
+        <h2 style="font-size:26px;font-weight:900">База знаний для подготовки</h2>
+      </div>
+      <button id="addMatBtn" class="cta-btn hidden" onclick="document.getElementById('matModal').classList.remove('hidden')">+ Добавить лекцию / файл</button>
+    </div>
+    <div class="subj-tabs">
+      <button class="s-tab active" onclick="filterSubj('all', this)">Все предметы</button>
+      <button class="s-tab" onclick="filterSubj('soc', this)">Обществознание и Право</button>
+      <button class="s-tab" onclick="filterSubj('hist', this)">История России</button>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+  </section>
+  <section class="wrap">
+    <div class="kicker">Нажми на карточку, чтобы увидеть логотип и условия</div>
+    <h2 style="font-size:26px;font-weight:900;margin-bottom:20px">Олимпиадный резерв</h2>
+    <div class="olymp-grid" id="olympGrid"></div>
+  </section>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><strong>ЮВЕНАЛ</strong> <span style="color:#7DD3FC">(лат. juvenalis — юношеский)</span> • Экзамены и Олимпиады</div>
+      <div style="display:flex;gap:16px;align-items:center">
+        <button class="admin-trigger" id="adminBtn" onclick="toggleAdmin()">Режим автора</button>
+        <a href="career.html" style="color:#38BDF8;font-weight:700">К карьере и госслужбе →</a>
+      </div>
+    </div>
+  </footer>
+  <div id="olympModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="ol-logo-box" id="olLogo"></div>
+      <div style="text-align:center"><span class="lvl-badge" id="olLvl"></span></div>
+      <h3 id="olName" style="font-size:21px;font-weight:900;text-align:center;margin-bottom:8px"></h3>
+      <div class="ol-meta" id="olMeta"></div>
+      <p id="olDesc" style="font-size:14px;color:#E2E8F0;line-height:1.58;margin-bottom:18px"></p>
+      <button class="cta-btn" style="width:100%" onclick="document.getElementById('olympModal').classList.add('hidden')">Закрыть</button>
+    </div>
+  </div>
+  <div id="matModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <h3 style="font-size:20px;margin-bottom:14px">Добавить учебный материал</h3>
+      <select id="mSubj" class="field">
+        <option value="soc">Обществознание и Право</option>
+        <option value="hist">История России</option>
+      </select>
+      <select id="mFmt" class="field">
+        <option value="Презентация">Презентация (PPTX / PDF)</option>
+        <option value="Конспект">Конспект урока</option>
+        <option value="Лекция">Лекция / Разбор темы</option>
+      </select>
+      <input id="mTitle" class="field" placeholder="Название темы (например: Конституционный строй РФ)" />
+      <textarea id="mDesc" class="field" rows="3" placeholder="Краткое описание материала или тезисы..."></textarea>
+      <label style="display:block;font-size:12px;color:#7DD3FC;font-weight:700;margin-bottom:6px">Прикрепить файл (PDF, PPTX, DOCX) или вставить ссылку:</label>
+      <input id="mFile" type="file" class="field" />
+      <input id="mUrl" class="field" placeholder="Или ссылка на Яндекс/Google Диск (необязательно)" />
+      <div style="display:flex;gap:10px">
+        <button class="cta-btn" style="flex:1" onclick="saveMat()">Сохранить материал</button>
+        <button class="admin-trigger" onclick="document.getElementById('matModal').classList.add('hidden')">Отмена</button>
+      </div>
+    </div>
+  </div>
+  <div id="sosModal" class="modal-bg hidden">
+    <div class="modal-box" style="border-color:#EF4444">
+      <h3 style="color:#F87171;font-size:20px;margin-bottom:12px">Экстренная помощь</h3>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:14px">Единый детский телефон доверия (круглосуточно, бесплатно и анонимно):</p>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:22px;font-weight:900;color:#38BDF8;margin-bottom:10px">8-800-2000-122</div>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:16px;font-weight:800;color:#FCA5A5;margin-bottom:16px">Полиция / Экстренные службы: 102 / 112</div>
+      <button class="cta-btn" style="width:100%" onclick="document.getElementById('sosModal').classList.add('hidden')">Закрыть</button>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('mousemove', e => {
+      document.getElementById('glow').style.setProperty('--x', e.clientX + 'px');
+      document.getElementById('glow').style.setProperty('--y', e.clientY + 'px');
+    });
+    const topics = [
+      "Понятие и признаки права, система права и источники (НПА)",
+      "Конституция РФ: основы конституционного строя и федеративное устройство",
+      "Права, свободы и конституционные обязанности гражданина РФ",
+      "Органы государственной власти РФ: Президент, Федеральное Собрание, Правительство",
+      "Гражданское право: дееспособность несовершеннолетних (до 14 и от 14 до 18 лет)",
+      "Трудовое право: особенности заключения договора с работниками до 18 лет",
+      "Административное и уголовное право: виды наказаний и возраст ответственности",
+      "Правоохранительные органы и судебная система Российской Федерации"
+    ];
+    let savedChecks = JSON.parse(localStorage.getItem('yuvenal_exam_checks') || '[]');
+    function renderChecks() {
+      const box = document.getElementById('chkList');
+      box.innerHTML = '';
+      topics.forEach((t, i) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'chk-row';
+        const checked = savedChecks.includes(i);
+        lbl.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck(${i})"><span>${t}</span>`;
+        box.appendChild(lbl);
+      });
+      const pct = Math.round((savedChecks.length / topics.length) * 100);
+      document.getElementById('progBar').style.width = pct + '%';
+      document.getElementById('progText').innerText = pct + '%';
+    }
+    function toggleCheck(i) {
+      if (savedChecks.includes(i)) savedChecks = savedChecks.filter(x => x !== i);
+      else savedChecks.push(i);
+      localStorage.setItem('yuvenal_exam_checks', JSON.stringify(savedChecks));
+      renderChecks();
+    }
+    renderChecks();
+    const questions = [
+      { q: "Кто согласно Конституции РФ осуществляет помилование?", opts: ["Государственная Дума РФ", "Президент Российской Федерации", "Верховный Суд РФ"], ok: 1, exp: "Верно! Помилование (в отношении индивидуально определённого лица) осуществляет Президент РФ, а амнистию объявляет Государственная Дума." },
+      { q: "Какая максимальная продолжительность рабочего времени в неделю установлена для работников в возрасте от 16 до 18 лет?", opts: ["Не более 24 часов в неделю", "Не более 35 часов в неделю", "Не более 40 часов в неделю"], ok: 1, exp: "Точно! Для работников от 16 до 18 лет — не более 35 часов в неделю, а для работников до 16 лет — не более 24 часов." },
+      { q: "К какому виду юридической ответственности относится лишение специального права (например, права управления транспортом)?", opts: ["Уголовная ответственность", "Административная ответственность", "Дисциплинарная ответственность"], ok: 1, exp: "Правильно! Лишение специального права, предоставленного физическому лицу, — это вид административного наказания (КоАП РФ)." },
+      { q: "Что из перечисленного вправе самостоятельно совершать несовершеннолетний в возрасте от 14 до 18 лет без согласия родителей?", opts: ["Продать подаренную ему квартиру", "Распоряжаться своим заработком, стипендией и иными доходами", "Заключить договор купли-продажи автомобиля"], ok: 1, exp: "Верно! Согласно ст. 26 ГК РФ, с 14 лет несовершеннолетний вправе самостоятельно распоряжаться своим заработком, стипендией и осуществлять права автора." },
+      { q: "Какой орган в РФ осуществляет надзор за соблюдением Конституции РФ и исполнением законов?", opts: ["Прокуратура Российской Федерации", "Следственный комитет РФ", "Министерство юстиции РФ"], ok: 0, exp: "Точно! Надзор за точным и единообразным исполнением законов на территории России осуществляет Прокуратура РФ." }
+    ];
+    let qIdx = 0, qDone = false;
+    function renderQ() {
+      qDone = false;
+      const item = questions[qIdx];
+      document.getElementById('qCount').innerText = `Вопрос ${qIdx + 1} из ${questions.length}`;
+      document.getElementById('qText').innerText = item.q;
+      document.getElementById('qFb').classList.add('hidden');
+      document.getElementById('nextQBtn').classList.add('hidden');
+      const box = document.getElementById('qOpts');
+      box.innerHTML = '';
+      item.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.className = 'ans-btn';
+        b.innerText = o;
+        b.onclick = () => {
+          if (qDone) return;
+          qDone = true;
+          b.classList.add(i === item.ok ? 'ans-ok' : 'ans-no');
+          if (i !== item.ok) box.children[item.ok].classList.add('ans-ok');
+          const fb = document.getElementById('qFb');
+          fb.innerText = item.exp;
+          fb.classList.remove('hidden');
+          document.getElementById('nextQBtn').classList.remove('hidden');
+        };
+        box.appendChild(b);
+      });
+    }
+    function nextQ() {
+      qIdx = (qIdx + 1) % questions.length;
+      renderQ();
+    }
+    renderQ();
+    let isAdmin = false, curSubj = 'all';
+    const defaultMats = [
+      { subj: "soc", fmt: "Презентация", title: "Конституционный строй и органы власти РФ", desc: "Схемы полномочий Президента, Федерального Собрания и Правительства для 13 задания ЕГЭ.", fileName: "Шаблон презентации", fileUrl: "" },
+      { subj: "soc", fmt: "Конспект", title: "Уголовная, административная и гражданская ответственность", desc: "Сравнительная таблица возрастов ответственности (14 / 16 / 18 лет) и видов наказаний.", fileName: "Конспект по праву", fileUrl: "" },
+      { subj: "hist", fmt: "Лекция", title: "Становление российского права: от Русской Правды до Судебников", desc: "Эволюция правовых памятников Древней Руси и Московского государства для олимпиад и ЕГЭ.", fileName: "Лекция по истории", fileUrl: "" },
+      { subj: "hist", fmt: "Презентация", title: "Судебная реформа Александра II (1864 г.)", desc: "Суд присяжных, адвокатура, гласность и состязательность процесса в XIX веке.", fileName: "Презентация XIX век", fileUrl: "" }
+    ];
+    function getMats() { return JSON.parse(localStorage.getItem('yuvenal_exam_mats') || 'null') || defaultMats; }
+    function filterSubj(s, btn) {
+      curSubj = s;
+      document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMats();
+    }
+    function renderMats() {
+      const list = getMats(), grid = document.getElementById('libGrid');
+      grid.innerHTML = '';
+      list.forEach((m, idx) => {
+        if (curSubj !== 'all' && m.subj !== curSubj) return;
+        const card = document.createElement('div');
+        card.className = 'lib-card';
+        const subjLbl = m.subj === 'soc' ? 'Обществознание' : 'История';
+        const linkHtml = m.fileUrl
+          ? `<a href="${m.fileUrl}" download="${m.fileName || 'material'}" target="_blank" style="display:inline-block;margin-top:14px;color:#38BDF8;font-size:13px;font-weight:700">Открыть / скачать: ${m.fileName || 'Файл'} ↓</a>`
+          : `<div style="margin-top:14px;font-size:12px;color:#64748B">Вложение: ${m.fileName || 'добавляется автором'}</div>`;
+        card.innerHTML = `${isAdmin ? `<button class="del-m" onclick="delMat(${idx})">Удалить</button>` : ''}<div><div class="lib-badges"><span class="b-subj">${subjLbl}</span><span class="b-fmt">${m.fmt}</span></div><h3 style="font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.3">${m.title}</h3><p style="font-size:13px;color:#94A3B8;line-height:1.5">${m.desc}</p></div>${linkHtml}`;
+        grid.appendChild(card);
+      });
+    }
+    function toggleAdmin() {
+      if (!isAdmin && prompt("Пароль автора (2026):") === "2026") {
+        isAdmin = true;
+        document.getElementById('addMatBtn').classList.remove('hidden');
+        document.getElementById('adminBtn').innerText = "Выйти из режима автора";
+        renderMats();
+      } else {
+        isAdmin = false;
+        document.getElementById('addMatBtn').classList.add('hidden');
+        document.getElementById('adminBtn').innerText = "Режим автора";
+        renderMats();
+      }
+    }
+    function readDataUrl(file) {
+      return new Promise(res => {
+        if (!file) return res("");
+        const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file);
+      });
+    }
+    async function saveMat() {
+      const subj = document.getElementById('mSubj').value;
+      const fmt = document.getElementById('mFmt').value;
+      const title = document.getElementById('mTitle').value.trim();
+      const desc = document.getElementById('mDesc').value.trim();
+      if (!title) return;
+      const file = document.getElementById('mFile').files[0];
+      const url = document.getElementById('mUrl').value.trim();
+      const fileData = await readDataUrl(file) || url || "";
+      const fileName = file ? file.name : (url ? "Открыть материал" : "Конспект");
+      const list = getMats();
+      list.unshift({ subj, fmt, title, desc, fileName, fileUrl: fileData });
+      try { localStorage.setItem('yuvenal_exam_mats', JSON.stringify(list)); } catch(e) { alert('Файл слишком большой — лучше вставь ссылку на облачный диск!'); }
+      document.getElementById('mTitle').value = ''; document.getElementById('mDesc').value = ''; document.getElementById('mFile').value = ''; document.getElementById('mUrl').value = '';
+      document.getElementById('matModal').classList.add('hidden');
+      renderMats();
+    }
+    function delMat(idx) {
+      const list = getMats(); list.splice(idx, 1);
+      localStorage.setItem('yuvenal_exam_mats', JSON.stringify(list));
+      renderMats();
+    }
+    renderMats();
+    const olymps = [
+      {
+        lvl: "Высший статус РФ",
+        name: "Всероссийская олимпиада школьников (ВсОШ)",
+        short: "Диплом заключительного этапа даёт право поступления без вступительных испытаний (БВИ).",
+        org: "Министерство просвещения РФ (4 этапа: школьный, муниципальный, региональный, заключительный)",
+        profiles: "Право, Обществознание, История (9–11 классы)",
+        benefit: "Поступление БВИ в любой вуз РФ по профилю без подтверждения баллами ЕГЭ.",
+        desc: "Главная олимпиада страны. Включает решение сложных правовых казусов, анализ историко-правовых источников и работу с нормативными актами.",
+        logo: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,18 56,46 32,58 8,46 8,18" stroke="#38BDF8" stroke-width="3" fill="#172554"/><path d="M22 33L29 40L43 24" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      {
+        lvl: "1 уровень РСОШ",
+        name: "Кутафинская олимпиада школьников (МГЮА)",
+        short: "Профильная юридическая олимпиада для 8–11 классов. Даёт БВИ или 100 баллов ЕГЭ.",
+        org: "Московский государственный юридический университет имени О.Е. Кутафина (МГЮА)",
+        profiles: "Право (8–11 классы)",
+        benefit: "БВИ в МГЮА и ведущие юридические вузы или 100 баллов ЕГЭ по обществознанию (при результате ЕГЭ от 75 баллов).",
+        desc: "Одна из самых престижных профильных олимпиад для будущих юристов, прокуроров и следователей. Проверяет логику и знание отраслей российского права.",
+        logo: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none"><line x1="32" y1="12" x2="32" y2="52" stroke="#38BDF8" stroke-width="3.5"/><line x1="16" y1="22" x2="48" y2="22" stroke="#60A5FA" stroke-width="3.5"/><polygon points="16,22 10,36 22,36" fill="#2563EB"/><polygon points="48,22 42,36 54,36" fill="#2563EB"/></svg>`
+      },
+      {
+        lvl: "1 уровень РСОШ",
+        name: "Олимпиада «Высшая проба»",
+        short: "Проводится НИУ ВШЭ по направлениям «Право», «Обществознание» и «История».",
+        org: "Национальный исследовательский университет «Высшая школа экономики» (НИУ ВШЭ)",
+        profiles: "Право, Обществознание, История (7–11 классы)",
+        benefit: "Поступление БВИ или 100 баллов ЕГЭ по профильному предмету в вузы России.",
+        desc: "Олимпиада с нестандартными аналитическими задачами, эссе и кейсами из современной юридической и исторической практики.",
+        logo: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="#38BDF8" stroke-width="3" fill="#1E3A8A"/><polygon points="32,16 44,32 32,48 20,32" fill="#38BDF8"/></svg>`
+      },
+      {
+        lvl: "1 уровень РСОШ",
+        name: "Олимпиада «Ломоносов» (МГУ)",
+        short: "Олимпиада МГУ им. М.В. Ломоносова по праву, обществознанию и истории.",
+        org: "Московский государственный университет имени М.В. Ломоносова",
+        profiles: "Право, Обществознание, История (5–11 классы)",
+        benefit: "Льгота высшего порядка: БВИ или 100 баллов за ДВИ / ЕГЭ в МГУ и другие университеты страны.",
+        desc: "Классическая академическая олимпиада, требующая глубокого знания Конституции РФ, теории государства и права и отечественной истории.",
+        logo: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none"><rect x="14" y="28" width="36" height="22" rx="3" fill="#172554" stroke="#38BDF8" stroke-width="2.5"/><polygon points="32,12 12,28 52,28" fill="#2563EB" stroke="#38BDF8" stroke-width="2.5"/><line x1="32" y1="6" x2="32" y2="12" stroke="#38BDF8" stroke-width="3"/></svg>`
+      }
+    ];
+    function renderOlymps() {
+      const grid = document.getElementById('olympGrid');
+      grid.innerHTML = '';
+      olymps.forEach((o, idx) => {
+        const card = document.createElement('button');
+        card.className = 'olymp-card';
+        card.innerHTML = `<div><span class="lvl-badge">${o.lvl}</span><h3 style="font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.3">${o.name}</h3><p style="font-size:13px;color:#94A3B8;line-height:1.48">${o.short}</p></div><div style="margin-top:14px;font-size:12px;font-weight:700;color:#38BDF8">Логотип и условия →</div>`;
+        card.onclick = () => openOlymp(idx);
+        grid.appendChild(card);
+      });
+    }
+    function openOlymp(idx) {
+      const o = olymps[idx];
+      document.getElementById('olLogo').innerHTML = o.logo;
+      document.getElementById('olLvl').innerText = o.lvl;
+      document.getElementById('olName').innerText = o.name;
+      document.getElementById('olMeta').innerHTML = `<strong>Организатор:</strong> ${o.org}<br><strong>Профиль:</strong> ${o.profiles}<br><strong>Льгота:</strong> ${o.benefit}`;
+      document.getElementById('olDesc').innerText = o.desc;
+      document.getElementById('olympModal').classList.remove('hidden');
+    }
+    renderOlymps();
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЮВЕНАЛ — Правовой навигатор</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#070B14;color:#F8FAFC;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button,input{font-family:inherit}
+    button{cursor:pointer}
+    .hidden{display:none!important}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+    .glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(650px circle at var(--x,50%) var(--y,20%),rgba(37,99,235,0.2),transparent 70%)}
+    header{position:sticky;top:0;z-index:40;background:rgba(7,11,20,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(56,189,248,0.18)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+    .brand-txt{font-weight:900;font-size:11px;letter-spacing:.26em;color:#F8FAFC}
+    .menu{display:flex;gap:22px;font-size:14px;font-weight:600;color:#94A3B8}
+    .menu a{transition:.25s;position:relative;padding:6px 0}
+    .menu a:hover,.menu a.active{color:#fff}
+    .menu a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#38BDF8;border-radius:2px}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .sos-btn{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.5);color:#FCA5A5;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:.08em;transition:.25s}
+    .sos-btn:hover{background:#EF4444;color:#fff;box-shadow:0 0 20px rgba(239,68,68,0.5)}
+    .burger-btn{display:none;background:rgba(37,99,235,0.2);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;padding:7px 12px;border-radius:10px;font-size:18px;font-weight:800;line-height:1}
+    .mob-menu{display:none;flex-direction:column;gap:12px;padding:16px 24px 20px;background:rgba(7,11,20,0.98);border-bottom:1px solid rgba(56,189,248,0.25)}
+    .mob-menu.open{display:flex}
+    .mob-menu a{font-size:15px;font-weight:700;color:#CBD5E1;padding:6px 0}
+    .mob-menu a.active{color:#38BDF8}
+    .page-head{position:relative;z-index:1;padding:38px 0 26px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+    .kicker{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(37,99,235,0.25);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+    .page-title{font-size:38px;font-weight:900;line-height:1.15}
+    .grad{background:linear-gradient(90deg,#38BDF8,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .head-banner{width:340px;max-width:100%;height:185px;object-fit:cover;border-radius:20px;border:1px solid rgba(56,189,248,0.35);box-shadow:0 16px 36px rgba(0,0,0,0.5)}
+    .search-bar{position:relative;z-index:1;margin-bottom:16px}
+    .search-input{width:100%;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.35);border-radius:14px;padding:14px 18px;color:#fff;font-size:14px;outline:none;transition:.25s}
+    .search-input:focus{border-color:#38BDF8;box-shadow:0 0 20px rgba(56,189,248,0.25)}
+    .filters{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .f-btn,.t-btn{background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.12);color:#CBD5E1;padding:9px 15px;border-radius:11px;font-size:12px;font-weight:700;transition:.25s}
+    .f-btn:hover,.f-btn.active{background:#2563EB;border-color:#38BDF8;color:#fff}
+    .t-btn:hover,.t-btn.active{background:#1E3A8A;border-color:#38BDF8;color:#7DD3FC}
+    .cases-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 28px}
+    .case-card{text-align:left;background:rgba(15,23,42,0.78);border:1px solid rgba(255,255,255,0.09);border-radius:20px;padding:20px;color:#fff;transition:.3s;display:flex;flex-direction:column;justify-content:space-between}
+    .case-card:hover,.case-card.selected{transform:translateY(-4px);border-color:#38BDF8;background:linear-gradient(180deg,rgba(30,58,138,0.5),rgba(15,23,42,0.95));box-shadow:0 16px 36px rgba(37,99,235,0.25)}
+    .c-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+    .c-tag{font-size:10px;font-weight:800;color:#7DD3FC;text-transform:uppercase;letter-spacing:.06em}
+    .resp-badge{display:inline-block;padding:3px 9px;border-radius:7px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+    .r-crim{background:rgba(239,68,68,0.18);border:1px solid rgba(239,68,68,0.55);color:#FCA5A5}
+    .r-adm{background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.55);color:#FCD34D}
+    .r-civ{background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.55);color:#7DD3FC}
+    .r-def{background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.55);color:#6EE7B7}
+    .c-name{font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.3}
+    .c-short{font-size:13px;color:#94A3B8;line-height:1.5}
+    .detail-panel{position:relative;z-index:1;border-radius:26px;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(23,37,84,0.9));border:1px solid rgba(56,189,248,0.35);padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;box-shadow:0 24px 60px rgba(0,0,0,0.5);margin-bottom:56px}
+    .step-box{background:rgba(7,11,20,0.75);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:20px}
+    .step-box.law{border-color:rgba(56,189,248,0.35);background:rgba(30,58,138,0.25)}
+    .step-box.warn{border-color:rgba(239,68,68,0.4);background:rgba(127,29,29,0.22)}
+    .step-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;color:#38BDF8}
+    .step-box.warn .step-lbl{color:#FCA5A5}
+    .step-title{font-size:18px;font-weight:800;margin-bottom:8px}
+    .step-txt{font-size:14px;color:#CBD5E1;line-height:1.55}
+    .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+    .modal-box{width:100%;max-width:460px;background:#0F172A;border:1px solid #EF4444;border-radius:24px;padding:28px}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#2563EB,#0284C7);color:#fff;font-weight:700;font-size:15px;padding:14px 26px;border-radius:14px;border:none;width:100%}
+    footer{border-top:1px solid rgba(255,255,255,0.08);padding:26px 0;color:#64748B;font-size:13px;position:relative;z-index:1}
+    @media(max-width:960px){.cases-grid,.detail-panel{grid-template-columns:1fr}.menu{display:none!important}.burger-btn{display:inline-flex;align-items:center;justify-content:center}.page-title{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="glow-bg" id="glow"></div>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+          <polygon points="18,16 36,8 36,76 18,86" fill="#2563EB"/>
+          <polygon points="36,38 84,12 84,30 36,56" fill="#38BDF8"/>
+          <polygon points="44,60 84,38 84,56 44,78" fill="#1D4ED8"/>
+        </svg>
+        <span class="brand-txt">ЮВЕНАЛ</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Главная</a>
+        <a href="navigator.html" class="active">Правовой навигатор</a>
+        <a href="practice.html">Практикум и Медиа</a>
+        <a href="exams.html">Экзамены</a>
+        <a href="career.html">Карьера</a>
+        <a href="school.html">Школьный актив</a>
+      </nav>
+      <div class="nav-right">
+        <button class="sos-btn" onclick="document.getElementById('sosModal').classList.remove('hidden')">SOS</button>
+        <button class="burger-btn" aria-label="Меню" onclick="document.getElementById('mobMenu').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+    <nav class="mob-menu" id="mobMenu">
+      <a href="index.html">Главная</a>
+      <a href="navigator.html" class="active">Правовой навигатор</a>
+      <a href="practice.html">Практикум и Медиа</a>
+      <a href="exams.html">Экзамены</a>
+      <a href="career.html">Карьера</a>
+      <a href="school.html">Школьный актив</a>
+    </nav>
+  </header>
+  <section class="wrap page-head">
+    <div>
+      <div class="kicker">Профилактика и квалификация поступков</div>
+      <h1 class="page-title">Правовой <span class="grad">навигатор</span></h1>
+      <p style="color:#94A3B8;font-size:15px;margin-top:8px;max-width:540px">Нажми на любую ситуацию, чтобы увидеть квалификацию по кодексу (УК, КоАП, ГК РФ) и последствия для будущего.</p>
+    </div>
+    <img class="head-banner" src="nav-banner.png" alt="Правовой навигатор ЮВЕНАЛ" />
+  </section>
+  <section class="wrap">
+    <div class="search-bar">
+      <input id="searchInput" class="search-input" type="text" placeholder="Поиск по ситуации или статье (например: мотоцикл, карта, драка, 14 лет, ущерб, полиция)..." oninput="renderGrid()" />
+    </div>
+    <div class="filters">
+      <button class="f-btn active" onclick="filterCat('all', this)">Все сферы (14)</button>
+      <button class="f-btn" onclick="filterCat('net', this)">Цифровая среда</button>
+      <button class="f-btn" onclick="filterCat('street', this)">Улица и общество</button>
+      <button class="f-btn" onclick="filterCat('rights', this)">Защита прав и сделки</button>
+    </div>
+    <div class="filters" style="margin-bottom:8px">
+      <button class="t-btn active" onclick="filterType('all', this)">Любая квалификация</button>
+      <button class="t-btn" onclick="filterType('crim', this)">Уголовная (УК РФ)</button>
+      <button class="t-btn" onclick="filterType('adm', this)">Административная (КоАП РФ)</button>
+      <button class="t-btn" onclick="filterType('civ', this)">Гражданская (ГК РФ)</button>
+      <button class="t-btn" onclick="filterType('def', this)">Защита прав</button>
+    </div>
+    <div class="cases-grid" id="casesGrid"></div>
+    <div class="detail-panel" id="detailPanel">
+      <div class="step-box">
+        <div class="step-lbl">01 • Суть ситуации</div>
+        <div class="step-title" id="dTitle"></div>
+        <div class="step-txt" id="dDesc"></div>
+      </div>
+      <div class="step-box law">
+        <div class="step-lbl">02 • Квалификация и закон</div>
+        <div id="dBadge" style="margin-bottom:10px"></div>
+        <div class="step-title" id="dArticle"></div>
+        <div class="step-txt" id="dLaw"></div>
+      </div>
+      <div class="step-box warn">
+        <div class="step-lbl">03 • Влияние на будущее</div>
+        <div class="step-title">Последствия и карьера</div>
+        <div class="step-txt" id="dFuture"></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><strong>ЮВЕНАЛ</strong> <span style="color:#7DD3FC">(лат. juvenalis — юношеский)</span> • Правовой навигатор</div>
+      <a href="practice.html" style="color:#38BDF8;font-weight:700">Перейти в Практикум →</a>
+    </div>
+  </footer>
+  <div id="sosModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <h3 style="color:#F87171;font-size:20px;margin-bottom:12px">Экстренная помощь</h3>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:14px">Единый детский телефон доверия (круглосуточно, бесплатно и анонимно):</p>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:22px;font-weight:900;color:#38BDF8;margin-bottom:10px">8-800-2000-122</div>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:16px;font-weight:800;color:#FCA5A5;margin-bottom:16px">Полиция / Экстренные службы: 102 / 112</div>
+      <button class="cta-btn" onclick="document.getElementById('sosModal').classList.add('hidden')">Закрыть</button>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('mousemove', e => {
+      document.getElementById('glow').style.setProperty('--x', e.clientX + 'px');
+      document.getElementById('glow').style.setProperty('--y', e.clientY + 'px');
+    });
+    const respMeta = {
+      crim: { lbl: "Уголовная (УК РФ)", cls: "r-crim" },
+      adm: { lbl: "Административная (КоАП РФ)", cls: "r-adm" },
+      civ: { lbl: "Гражданская (ГК РФ)", cls: "r-civ" },
+      def: { lbl: "Защита прав", cls: "r-def" }
+    };
+    const data = [
+      { cat: "net", rType: "crim", tag: "Цифровая среда", name: "«Лёгкий заработок» на банковской карте (дропперство)", short: "Предлагают принимать переводы на свою карту и отправлять дальше за процент.", art: "Ст. 159 и ст. 187 УК РФ + Ст. 1102 ГК РФ", law: "Уголовная и гражданско-правовая ответственность: передача карты третьим лицам и транзит похищенных средств делают владельца карты соучастником.", future: "Блокировка всех счетов по 115-ФЗ, взыскание суммы переводов через суд и пожизненный запрет на службу в МВД, СК, ФСБ и прокуратуре." },
+      { cat: "street", rType: "adm", tag: "Улица и общество", name: "Мотоцикл, мопед или питбайк без прав", short: "Выезд подростка на дорогу общего пользования без водительского удостоверения.", art: "Ч. 1 ст. 12.7 КоАП РФ", law: "Административная ответственность (с 16 лет): управление транспортом без права управления влечёт штраф от 5 000 до 15 000 ₽ и эвакуацию техники на спецстоянку.", future: "Постановка на профилактический учёт в ПДН Усть-Алданского улуса и серьёзные препятствия при отборе на целевое обучение в силовые вузы." },
+      { cat: "street", rType: "crim", tag: "Улица и общество", name: "Драка и причинение вреда здоровью", short: "Конфликт со сверстниками, переросший в побои или телесные повреждения.", art: "Ст. 112, 115 УК РФ • Ст. 6.1.1 КоАП РФ", law: "Уголовная ответственность за умышленное причинение средней тяжести или тяжкого вреда здоровью наступает с 14 лет; за побои — административная с 16 лет.", future: "Главная причина уголовных дел среди подростков в 2026 году: судимость, постановка на учёт и иск о компенсации лечения." },
+      { cat: "net", rType: "crim", tag: "Цифровая среда", name: "Публикация чужих фото и кибербуллинг", short: "Пересылка личных снимков одноклассника в закрытые каналы и оскорбления.", art: "Ст. 137 УК РФ • Ст. 5.61 КоАП РФ • Ст. 152 ГК РФ", law: "Нарушение неприкосновенности частной жизни (уголовная с 16 лет), оскорбление в сети (административная) и защита чести и достоинства (гражданская).", future: "Анонимные аккаунты легко устанавливаются: грозит учёт в ПДН, штрафы и взыскание морального вреда в пользу пострадавшего." },
+      { cat: "street", rType: "crim", tag: "Улица и общество", name: "Присвоение чужого телефона или самоката", short: "Взял оставленный в коридоре смартфон или непристёгнутый велосипед «покататься».", art: "Ст. 158 УК РФ (Кража)", law: "Уголовная ответственность за кражу наступает с 14 лет. Присвоение потерянной вещи в людном месте при возможности вернуть владельцу — это кража.", future: "Судимость в 14 лет навсегда отражается в справке МВД и закрывает путь на государственную и правоохранительную службу." },
+      { cat: "net", rType: "crim", tag: "Цифровая среда", name: "Ложное сообщение о минировании (сваттинг)", short: "Отправка анонимного письма или звонка об угрозе в школе ради «шутки».", art: "Ст. 207 УК РФ", law: "Уголовная ответственность за заведомо ложное сообщение об акте терроризма наступает с 14 лет (крупный штраф или лишение свободы).", future: "Спецслужбы вычисляют отправителя даже через VPN и фейки, а расходы на выезд экстренных служб взыскиваются с семьи." },
+      { cat: "net", rType: "adm", tag: "Цифровая среда", name: "Запрещённая символика и экстремистские репосты", short: "Публикация или репост материалов запрещённых в РФ движений (в т.ч. АУЕ) и разжигание вражды.", art: "Ст. 20.3, 20.3.1 КоАП РФ • Ст. 280, 282 УК РФ", law: "Административная ответственность с 16 лет (штраф или арест), при повторном нарушении или прямых призывах — уголовная ответственность.", future: "Внесение в перечни экстремистов, блокировка банковских карт и полный запрет на работу в госорганах, школе и силовых структурах." },
+      { cat: "street", rType: "civ", tag: "Улица и общество", name: "Случайная порча чужого имущества в школе или магазине", short: "Разбил чужой смартфон, стеклянную витрину или сломал школьное оборудование.", art: "Ст. 1064, 1073, 1074 ГК РФ", law: "Гражданско-правовая ответственность: вред возмещается в полном объёме. С 14 до 18 лет подросток отвечает сам своими доходами, при их нехватке платят родители.", future: "Судебное взыскание стоимости ремонта или новой вещи без уголовной судимости, но с серьёзной финансовой нагрузкой на семью." },
+      { cat: "street", rType: "crim", tag: "Улица и общество", name: "Вандализм и надписи на стенах зданий", short: "Порча фасадов, остановок, лифтов или школьного инвентаря «за компанию».", art: "Ст. 214 УК РФ • Ст. 7.17 КоАП РФ", law: "Уголовная ответственность за вандализм наступает с 14 лет; за умышленное повреждение имущества без признаков вандализма — административная с 16 лет.", future: "Обязательные работы, постановка на учёт в ПДН и полное возмещение ущерба собственнику здания." },
+      { cat: "street", rType: "adm", tag: "Улица и общество", name: "Нарушение комендантского часа ночью", short: "Нахождение подростка на улице, в кафе или клубе в ночное время без родителей.", art: "Ст. 5.35 КоАП РФ • Закон РС(Я)", law: "Административная ответственность: несовершеннолетним до 18 лет запрещено находиться в общественных местах ночью без законных представителей.", future: "Доставление в отдел полиции, протокол на родителей и риск постановки семьи на профилактический учёт." },
+      { cat: "street", rType: "adm", tag: "Улица и общество", name: "Вейпы, энергетики и алкоголь в общественных местах", short: "Парение электронных сигарет у школы или распитие спиртного на улице.", art: "Ст. 6.24, 20.20, 20.22 КоАП РФ", law: "Административная ответственность с 16 лет (за появление в опьянении до 16 лет протокол составляют на родителей по ст. 20.22 КоАП РФ).", future: "Штраф, вызов на комиссию по делам несовершеннолетних (КДН) и характеристика, осложняющая поступление." },
+      { cat: "rights", rType: "def", tag: "Защита прав", name: "Проверка документов и задержание полицией", short: "Патруль остановил на улице для проверки личности или доставил в отдел полиции.", art: "ФЗ «О полиции» • Ст. 51 Конституции РФ", law: "Защита конституционных прав: сотрудник обязан представиться; допрос несовершеннолетнего — только с родителями или педагогом; ты вправе не свидетельствовать против себя.", future: "Соблюдение спокойствия, вежливость и требование уведомить родителей защищают от незаконных действий и ошибок в протоколе." },
+      { cat: "rights", rType: "def", tag: "Защита прав", name: "Официальная подработка подростка (14–17 лет)", short: "Устройство на летнюю работу без договора или попытка работодателя не заплатить.", art: "Ст. 63, 92, 265 Трудового кодекса РФ", law: "Защита трудовых прав: с 14 лет нужен письменный трудовой договор и согласие родителя; запрещены ночные смены, сверхурочные и тяжёлые работы.", future: "Официальный стаж и защита от обмана с зарплатой через Трудовую инспекцию и Прокуратуру." },
+      { cat: "rights", rType: "civ", tag: "Защита прав", name: "Возврат бракованного товара при покупке подростком", short: "Купил наушники или телефон, а они сломались; продавец отказывается принимать без родителей.", art: "Ст. 26 ГК РФ • Закон о защите прав потребителей", law: "Гражданские права несовершеннолетнего: с 14 лет ты вправе самостоятельно совершать мелкие бытовые сделки и требовать замены или возврата денег за брак.", future: "Навык грамотно составить письменную претензию помогает отстоять свои деньги в любой спорной ситуации." }
+    ];
+    let activeFilter = 'all', activeType = 'all', selectedIdx = 0;
+    function selectItem(idx) {
+      selectedIdx = idx;
+      const item = data[idx], meta = respMeta[item.rType];
+      document.getElementById('dTitle').innerText = item.name;
+      document.getElementById('dDesc').innerText = item.short;
+      document.getElementById('dBadge').innerHTML = `<span class="resp-badge ${meta.cls}">${meta.lbl}</span>`;
+      document.getElementById('dArticle').innerText = item.art;
+      document.getElementById('dLaw').innerText = item.law;
+      document.getElementById('dFuture').innerText = item.future;
+      renderGrid();
+    }
+    function filterCat(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid();
+    }
+    function filterType(type, btn) {
+      activeType = type;
+      document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid();
+    }
+    function renderGrid() {
+      const grid = document.getElementById('casesGrid');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      grid.innerHTML = '';
+      data.forEach((item, idx) => {
+        if (activeFilter !== 'all' && item.cat !== activeFilter) return;
+        if (activeType !== 'all' && item.rType !== activeType) return;
+        if (q && !(item.name + ' ' + item.short + ' ' + item.art + ' ' + item.law).toLowerCase().includes(q)) return;
+        const meta = respMeta[item.rType];
+        const card = document.createElement('button');
+        card.className = 'case-card' + (idx === selectedIdx ? ' selected' : '');
+        card.innerHTML = `<div><div class="c-top"><span class="c-tag">${item.tag}</span><span class="resp-badge ${meta.cls}">${meta.lbl}</span></div><div class="c-name">${item.name}</div></div><div class="c-short">${item.short}</div>`;
+        card.onclick = () => { selectItem(idx); document.getElementById('detailPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+        grid.appendChild(card);
+      });
+    }
+    selectItem(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЮВЕНАЛ — Карьера и Госслужба</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#070B14;color:#F8FAFC;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button,select{font-family:inherit;cursor:pointer}
+    .hidden{display:none!important}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+    .glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(650px circle at var(--x,50%) var(--y,20%),rgba(37,99,235,0.22),transparent 70%)}
+    header{position:sticky;top:0;z-index:40;background:rgba(7,11,20,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(56,189,248,0.18)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+    .brand-txt{font-weight:900;font-size:11px;letter-spacing:.26em;color:#F8FAFC}
+    .menu{display:flex;gap:22px;font-size:14px;font-weight:600;color:#94A3B8}
+    .menu a{transition:.25s;position:relative;padding:6px 0}
+    .menu a:hover,.menu a.active{color:#fff}
+    .menu a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#38BDF8;border-radius:2px}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .sos-btn{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.5);color:#FCA5A5;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:.08em;transition:.25s}
+    .sos-btn:hover{background:#EF4444;color:#fff;box-shadow:0 0 20px rgba(239,68,68,0.5)}
+    .burger-btn{display:none;background:rgba(37,99,235,0.2);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;padding:7px 12px;border-radius:10px;font-size:18px;font-weight:800;line-height:1}
+    .mob-menu{display:none;flex-direction:column;gap:12px;padding:16px 24px 20px;background:rgba(7,11,20,0.98);border-bottom:1px solid rgba(56,189,248,0.25)}
+    .mob-menu.open{display:flex}
+    .mob-menu a{font-size:15px;font-weight:700;color:#CBD5E1;padding:6px 0}
+    .mob-menu a.active{color:#38BDF8}
+    .page-head{position:relative;z-index:1;padding:38px 0 26px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+    .kicker{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(37,99,235,0.25);border:1px solid rgba(56,189,248,0.4);color:#7DD3FC;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+    .page-title{font-size:38px;font-weight:900;line-height:1.15}
+    .grad{background:linear-gradient(90deg,#38BDF8,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .head-banner{width:340px;max-width:100%;height:185px;object-fit:cover;border-radius:20px;border:1px solid rgba(56,189,248,0.35);box-shadow:0 16px 36px rgba(0,0,0,0.5)}
+    .prof-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:48px}
+    .prof-card{text-align:left;border-radius:22px;background:rgba(15,23,42,0.84);border:1px solid rgba(56,189,248,0.22);padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+    .prof-card:hover{transform:translateY(-6px);border-color:#38BDF8;background:linear-gradient(180deg,rgba(30,58,138,0.48),rgba(15,23,42,0.96));box-shadow:0 20px 40px rgba(37,99,235,0.28)}
+    .p-badge{font-size:11px;font-weight:800;color:#38BDF8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+    .p-name{font-size:19px;font-weight:800;margin-bottom:10px;line-height:1.25}
+    .p-desc{font-size:13px;color:#94A3B8;line-height:1.55;margin-bottom:16px}
+    .ege-box{background:#070B14;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 12px;font-size:12px;color:#CBD5E1;line-height:1.45}
+    .road-box{position:relative;z-index:1;border-radius:28px;background:linear-gradient(135deg,rgba(15,23,42,0.92),rgba(23,37,84,0.88));border:1px solid rgba(56,189,248,0.32);padding:34px;margin-bottom:48px}
+    .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+    .step-card{background:rgba(7,11,20,0.75);border:1px solid rgba(56,189,248,0.2);border-radius:18px;padding:20px}
+    .step-num{font-size:26px;font-weight:900;color:#38BDF8;margin-bottom:8px}
+    .step-h{font-size:16px;font-weight:800;margin-bottom:6px}
+    .step-p{font-size:13px;color:#94A3B8;line-height:1.5}
+    .sci-panel{position:relative;z-index:1;border-radius:28px;background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.3);padding:34px;display:grid;grid-template-columns:1.25fr 0.75fr;gap:28px;align-items:center;margin-bottom:56px}
+    .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+    .stat-pill{background:#070B14;border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:10px;text-align:center}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#2563EB,#0284C7);color:#fff;font-weight:700;font-size:14px;padding:14px 24px;border-radius:14px;border:none;transition:.25s;box-shadow:0 10px 25px rgba(37,99,235,0.4)}
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(56,189,248,0.5)}
+    .ai-pill{margin-top:12px;padding:12px 16px;border-radius:14px;background:rgba(56,189,248,0.1);border:1px dashed rgba(56,189,248,0.4);color:#7DD3FC;font-size:13px;font-weight:700;text-align:center}
+    .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,0.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+    .modal-box{width:100%;max-width:500px;background:#0F172A;border:1px solid #38BDF8;border-radius:24px;padding:28px;max-height:90vh;overflow-y:auto}
+    .modal-box.wide{max-width:660px}
+    .emb-head{display:flex;align-items:center;gap:18px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08)}
+    .emb-img{width:76px;height:76px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 14px rgba(56,189,248,0.35))}
+    .vuz-row{display:flex;align-items:center;gap:14px;background:#070B14;border:1px solid rgba(56,189,248,0.22);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+    .vuz-logo{width:48px;height:48px;object-fit:contain;flex-shrink:0}
+    .survey-q{margin-bottom:14px}
+    .survey-q label{display:block;font-size:13px;font-weight:700;color:#CBD5E1;margin-bottom:6px}
+    .survey-q select{width:100%;background:#1E293B;border:1px solid #334155;border-radius:10px;padding:10px 12px;color:#fff;font-size:13px}
+    footer{border-top:1px solid rgba(255,255,255,0.08);padding:26px 0;color:#64748B;font-size:13px;position:relative;z-index:1}
+    @media(max-width:960px){.prof-grid,.steps-grid,.sci-panel{grid-template-columns:1fr}.stat-strip{grid-template-columns:repeat(2,1fr)}.menu{display:none!important}.burger-btn{display:inline-flex;align-items:center;justify-content:center}.page-title{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="glow-bg" id="glow"></div>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+          <polygon points="18,16 36,8 36,76 18,86" fill="#2563EB"/>
+          <polygon points="36,38 84,12 84,30 36,56" fill="#38BDF8"/>
+          <polygon points="44,60 84,38 84,56 44,78" fill="#1D4ED8"/>
+        </svg>
+        <span class="brand-txt">ЮВЕНАЛ</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Главная</a>
+        <a href="navigator.html">Правовой навигатор</a>
+        <a href="practice.html">Практикум и Медиа</a>
+        <a href="exams.html">Экзамены</a>
+        <a href="career.html" class="active">Карьера</a>
+        <a href="school.html">Школьный актив</a>
+      </nav>
+      <div class="nav-right">
+        <button class="sos-btn" onclick="document.getElementById('sosModal').classList.remove('hidden')">SOS</button>
+        <button class="burger-btn" aria-label="Меню" onclick="document.getElementById('mobMenu').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+    <nav class="mob-menu" id="mobMenu">
+      <a href="index.html">Главная</a>
+      <a href="navigator.html">Правовой навигатор</a>
+      <a href="practice.html">Практикум и Медиа</a>
+      <a href="exams.html">Экзамены</a>
+      <a href="career.html" class="active">Карьера</a>
+      <a href="school.html">Школьный актив</a>
+    </nav>
+  </header>
+  <section class="wrap page-head">
+    <div>
+      <div class="kicker">Профориентация и целевое обучение</div>
+      <h1 class="page-title">Карьера <span class="grad">и Госслужба</span></h1>
+      <p style="color:#94A3B8;font-size:15px;margin-top:8px;max-width:520px">Нажми на любое ведомство ниже, чтобы открыть официальную эмблему, правила поступления, сроки подачи документов и список профильных вузов.</p>
+    </div>
+    <img class="head-banner" src="career-banner.png" alt="Карьера и Госслужба ЮВЕНАЛ" />
+  </section>
+  <section class="wrap">
+    <div class="prof-grid" id="profGrid"></div>
+    <div class="road-box">
+      <div class="kicker" style="margin-bottom:6px">Алгоритм абитуриента</div>
+      <h2 style="font-size:26px;font-weight:900">4 шага к целевому обучению</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-h">Выбор ведомства (10–11 класс)</div>
+          <div class="step-p">Обратись в кадровое подразделение МВД, СК или Прокуратуры по месту жительства осенью или зимой выпускного класса.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-h">Проверка и медкомиссия</div>
+          <div class="step-p">Прохождение военно-врачебной комиссии (ВВК), психологического тестирования, нормативов по физподготовке и проверки биографии.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-h">Заявка на «Работа России»</div>
+          <div class="step-p">Подача официальной заявки на целевую квоту через единую цифровую платформу «Работа России» и портал Госуслуги.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-h">Договор и зачисление</div>
+          <div class="step-p">Успешная сдача ЕГЭ (и дополнительных испытаний при необходимости), подписание договора и гарантированное трудоустройство после выпуска.</div>
+        </div>
+      </div>
+    </div>
+    <div class="sci-panel">
+      <div>
+        <div class="kicker" style="margin-bottom:8px">НПК «Инникигэ хардыы» • Общественные науки</div>
+        <h3 style="font-size:21px;font-weight:900;margin-bottom:10px">«Формирование правовой культуры у несовершеннолетних в контексте профилактики правонарушений»</h3>
+        <p style="font-size:14px;color:#CBD5E1;line-height:1.55">Автор: <strong>Перевалов Родион</strong> (Легойский лицей-интернат, Усть-Алданский улус). Руководитель: Бережнев В.В. Портал «ЮВЕНАЛ» разработан при консультационной поддержке специалистов ПДН и КДН в качестве прикладного цифрового инструмента правового просвещения и профориентации.</p>
+      </div>
+      <div>
+        <button class="cta-btn" style="width:100%" onclick="document.getElementById('surveyModal').classList.remove('hidden')">Пройти экспресс-диагностику (1 мин)</button>
+        <div class="ai-pill">Модуль «Цифровой правовой помощник (ИИ)» — в разработке</div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><strong>ЮВЕНАЛ</strong> <span style="color:#7DD3FC">(лат. juvenalis — юношеский)</span> • Карьера и Госслужба</div>
+      <a href="school.html" style="color:#38BDF8;font-weight:700">В Школьный актив →</a>
+    </div>
+  </footer>
+  <div id="deptModal" class="modal-bg hidden">
+    <div class="modal-box wide">
+      <div class="emb-head">
+        <img id="dmEmb" class="emb-img" src="" onerror="this.style.display='none'" alt="Эмблема ведомства" />
+        <div>
+          <div id="dmBadge" class="kicker" style="margin-bottom:6px"></div>
+          <h3 id="dmTitle" style="font-size:22px;font-weight:900"></h3>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:800;color:#38BDF8;text-transform:uppercase;margin-bottom:4px">Как и когда поступать:</div>
+        <p id="dmHow" style="font-size:14px;color:#E2E8F0;line-height:1.58"></p>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:800;color:#38BDF8;text-transform:uppercase;margin-bottom:4px">Направления и специальности:</div>
+        <p id="dmDirs" style="font-size:14px;color:#CBD5E1;line-height:1.55"></p>
+      </div>
+      <div style="font-size:12px;font-weight:800;color:#38BDF8;text-transform:uppercase;margin-bottom:8px">Профильные вузы:</div>
+      <div id="dmVuzList"></div>
+      <button class="cta-btn" style="width:100%;margin-top:16px" onclick="document.getElementById('deptModal').classList.add('hidden')">Закрыть обзор</button>
+    </div>
+  </div>
+  <div id="sosModal" class="modal-bg hidden">
+    <div class="modal-box" style="border-color:#EF4444">
+      <h3 style="color:#F87171;font-size:20px;margin-bottom:12px">Экстренная помощь</h3>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:14px">Единый детский телефон доверия (круглосуточно, бесплатно и анонимно):</p>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:22px;font-weight:900;color:#38BDF8;margin-bottom:10px">8-800-2000-122</div>
+      <div style="background:#1E293B;padding:14px;border-radius:12px;font-size:16px;font-weight:800;color:#FCA5A5;margin-bottom:16px">Полиция / Экстренные службы: 102 / 112</div>
+      <button class="cta-btn" style="width:100%" onclick="document.getElementById('sosModal').classList.add('hidden')">Закрыть</button>
+    </div>
+  </div>
+  <div id="surveyModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:6px">Диагностика правовой культуры</h3>
+      <p style="font-size:13px;color:#94A3B8;margin-bottom:16px">Анонимный опрос для научного исследования (НПК «Инникигэ хардыы»)</p>
+      <div class="survey-q">
+        <label>1. С какого возраста наступает уголовная ответственность за кражу и грабёж?</label>
+        <select><option>С 14 лет</option><option>С 16 лет</option><option>Только с 18 лет</option></select>
+      </div>
+      <div class="survey-q">
+        <label>2. Считается ли передача своей банковской карты незнакомцам нарушением закона?</label>
+        <select><option>Да, это соучастие / дропперство</option><option>Нет, я просто дал карту</option><option>Затрудняюсь ответить</option></select>
+      </div>
+      <div class="survey-q">
+        <label>3. Помог ли портал «ЮВЕНАЛ» лучше разобраться в своих правах и ответственности?</label>
+        <select><option>Да, узнал много нового</option><option>Частично, закрепил знания</option><option>Пока только изучаю</option></select>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button class="cta-btn" style="flex:1" onclick="submitSurvey()">Отправить ответ</button>
+        <button class="sos-btn" style="border-color:#475569;color:#CBD5E1;background:none" onclick="document.getElementById('surveyModal').classList.add('hidden')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('mousemove', e => {
+      document.getElementById('glow').style.setProperty('--x', e.clientX + 'px');
+      document.getElementById('glow').style.setProperty('--y', e.clientY + 'px');
+    });
+    const depts = [
+      {
+        badge: "Надзор и законность",
+        name: "Прокуратура Российской Федерации",
+        short: "Надзор за соблюдением Конституции РФ и законов, защита прав граждан и интересов государства в суде.",
+        ege: "ЕГЭ: Обществознание, Русский язык, История • Целевое через Прокуратуру РС(Я)",
+        emb: "emb-proc.png",
+        how: "Приём документов на целевое обучение в Прокуратуре Республики Саха (Якутия) начинается осенью–зимой (октябрь–февраль) в 11 классе. Необходимо обратиться в районную прокуратуру или отдел кадров Прокуратуры РС(Я), пройти психологическое тестирование, проверку отсутствия судимостей и принести результаты ЕГЭ.",
+        dirs: "40.05.04 «Судебная и прокурорская деятельность» (специалитет, 5 лет) и 40.03.01 «Юриспруденция» (бакалавриат, 4 года).",
+        vuzes: [
+          { logo: "vuz-urgyu.png", title: "Институт прокуратуры УрГЮУ им. В.Ф. Яковлева (г. Екатеринбург)", info: "Один из главных центров подготовки прокурорских кадров для регионов Дальнего Востока и Якутии." },
+          { logo: "vuz-agprf.png", title: "Университет прокуратуры РФ (Москва / Иркутский юридический институт)", info: "Ведомственный вуз Генеральной прокуратуры РФ, целевые квоты от Прокуратуры РС(Я)." }
+        ]
+      },
+      {
+        badge: "Расследование преступлений",
+        name: "Следственный комитет Российской Федерации",
+        short: "Расследование тяжких и особо тяжких преступлений, работа на месте происшествия и сбор доказательств.",
+        ege: "Вузы: Академии СК РФ и целевые места • ЕГЭ: Обществознание, Русский, История",
+        emb: "emb-sk.png",
+        how: "Заявление подаётся в кадровое подразделение Следственного управления СК РФ по Республике Саха (Якутия) до 1 марта–1 апреля выпускного класса. Кандидаты проходят медкомиссию (ВВК), полиграф, психологический отбор, сдают ЕГЭ и дополнительные вступительные испытания (ДВИ) по обществознанию и физподготовке.",
+        dirs: "40.05.01 «Правовое обеспечение национальной безопасности» (специалитет, 5 лет, уголовно-правовая специализация).",
+        vuzes: [
+          { logo: "vuz-askrf.png", title: "Московская и Санкт-Петербургская академии СК РФ", info: "Ведомственные вузы Следственного комитета: полное гособеспечение, стипендия, звание и распределение в СУ СК по РС(Я)." },
+          { logo: "vuz-svfu.png", title: "Юридический факультет СВФУ им. М.К. Аммосова (г. Якутск)", info: "Целевые места от СУ СК РФ по РС(Я) с прохождением практики в следственных отделах республики." }
+        ]
+      },
+      {
+        badge: "Охрана правопорядка",
+        name: "Служба в МВД и полиции",
+        short: "Уголовный розыск, следствие, дознание, участковые уполномоченные и инспекторы по делам несовершеннолетних (ПДН).",
+        ege: "Ведомственные вузы МВД РФ • Бесплатное обучение, звание и гарантированная служба",
+        emb: "emb-mvd.png",
+        how: "Оформление личного дела начинается в отделе МВД по месту жительства (например, ОМВД России по Усть-Алданскому району) с октября по март в 11 классе. Кандидат проходит военно-врачебную комиссию (ВВК), профотбор, сдаёт ЕГЭ (Русский язык, Обществознание) и ДВИ в вузе (Русский язык письменно + нормативы по физподготовке). Курсанты с 1 курса получают звание рядового полиции и денежное довольствие.",
+        dirs: "40.05.01 «Правовое обеспечение национальной безопасности» (следователь), 40.05.02 «Правоохранительная деятельность» (оперуполномоченный, участковый, инспектор ПДН), 40.05.03 «Судебная экспертиза».",
+        vuzes: [
+          { logo: "vuz-dvui.png", title: "Дальневосточный юридический институт МВД РФ (ДВЮИ, г. Хабаровск)", info: "Основной профильный вуз МВД для абитуриентов из Республики Саха (Якутия) с ежегодной квотой бюджетных мест." },
+          { logo: "vuz-vsi.png", title: "Восточно-Сибирский институт МВД РФ (г. Иркутск)", info: "Ведущее учебное заведение системы МВД России по подготовке следователей, криминалистов и оперативников." }
+        ]
+      },
+      {
+        badge: "Правосудие и госслужба",
+        name: "Судебная система, Адвокатура и Госслужба",
+        short: "Отправление правосудия в судах общей юрисдикции, адвокатская защита граждан, нотариат и юридические отделы органов власти.",
+        ege: "ЮФ СВФУ им. М.К. Аммосова, МГЮА, РГУП • ЕГЭ: Обществознание, Русский, История",
+        emb: "emb-sud.png",
+        how: "Поступление проходит по результатам ЕГЭ (Обществознание, Русский язык, История) на бюджетные, целевые (через портал «Работа России») или платные места в июне–июле. Для назначения на должность федерального или мирового судьи в будущем потребуется высшее юридическое образование, возраст от 25 лет, стаж работы по юридической профессии не менее 5 лет и сдача квалификационного экзамена.",
+        dirs: "40.03.01 «Юриспруденция» (гражданско-правовой, уголовно-правовой, государственно-правовой профили) и 40.05.04 «Судебная и прокурорская деятельность».",
+        vuzes: [
+          { logo: "vuz-svfu.png", title: "Юридический факультет СВФУ им. М.К. Аммосова (г. Якутск)", info: "Главный центр подготовки юристов в Республике Саха (Якутия), тесное сотрудничество с Верховным Судом РС(Я) и органами власти." },
+          { logo: "vuz-msal.png", title: "МГЮА им. О.Е. Кутафина и Российский госуниверситет правосудия (РГУП)", info: "Ведущие юридические университеты страны (Москва / Хабаровский филиал РГУП) для будущих судей, адвокатов и юристов." }
+        ]
+      }
+    ];
+    function renderDepts() {
+      const grid = document.getElementById('profGrid');
+      grid.innerHTML = '';
+      depts.forEach((d, idx) => {
+        const card = document.createElement('button');
+        card.className = 'prof-card';
+        card.innerHTML = `<div><div class="p-badge">${d.badge}</div><div class="p-name">${d.name}</div><p class="p-desc">${d.short}</p></div><div><div class="ege-box">${d.ege}</div><div style="margin-top:12px;font-size:12px;font-weight:700;color:#38BDF8">Поступление и вузы →</div></div>`;
+        card.onclick = () => openDept(idx);
+        grid.appendChild(card);
+      });
+    }
+    function openDept(idx) {
+      const d = depts[idx];
+      const emb = document.getElementById('dmEmb');
+      emb.src = d.emb; emb.style.display = 'block';
+      document.getElementById('dmBadge').innerText = d.badge;
+      document.getElementById('dmTitle').innerText = d.name;
+      document.getElementById('dmHow').innerText = d.how;
+      document.getElementById('dmDirs').innerText = d.dirs;
+      const list = document.getElementById('dmVuzList');
+      list.innerHTML = '';
+      d.vuzes.forEach(v => {
+        const row = document.createElement('div');
+        row.className = 'vuz-row';
+        row.innerHTML = `<img class="vuz-logo" src="${v.logo}" onerror="this.style.display='none'" alt="Логотип вуза"><div><div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:3px">${v.title}</div><div style="font-size:12px;color:#94A3B8;line-height:1.45">${v.info}</div></div>`;
+        list.appendChild(row);
+      });
+      document.getElementById('deptModal').classList.remove('hidden');
+    }
+    function submitSurvey() {
+      const count = Number(localStorage.getItem('yuvenal_survey_count') || 0) + 1;
+      localStorage.setItem('yuvenal_survey_count', count);
+      document.getElementById('surveyModal').classList.add('hidden');
+      alert('Спасибо! Твой ответ учтён в статистике исследования (всего ответов на этом устройстве: ' + count + ').');
+    }
+    renderDepts();
+  </script>
+</body>
+</html>
